@@ -1,0 +1,210 @@
+{
+  "api": {
+    "name": "ShareTargetPlugin",
+    "slug": "sharetargetplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'shareReceived', listenerFunc: (event: ShareReceivedEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'shareReceived'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: ShareReceivedEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Called when a share is received.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "ShareReceivedEvent"
+        ],
+        "slug": "addlistenersharereceived-"
+      },
+      {
+        "name": "removeAllListeners",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Remove all listeners for this plugin.",
+        "complexTypes": [],
+        "slug": "removealllisteners"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    },
+    {
+      "name": "ShareReceivedEvent",
+      "slug": "sharereceivedevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "title",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"Check this out!\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The title of the shared content.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "texts",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "[\"CapacitorJS website\", \"https://capacitorjs.com\"]",
+              "name": "example"
+            }
+          ],
+          "docs": "The text content that was shared.",
+          "complexTypes": [],
+          "type": "string[] | undefined"
+        },
+        {
+          "name": "files",
+          "tags": [
+            {
+              "text": "0.2.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The files that were shared.",
+          "complexTypes": [
+            "SharedFile"
+          ],
+          "type": "SharedFile[] | undefined"
+        }
+      ]
+    },
+    {
+      "name": "SharedFile",
+      "slug": "sharedfile",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.2.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "mimeType",
+          "tags": [
+            {
+              "text": "0.2.0",
+              "name": "since"
+            },
+            {
+              "text": "\"image/png\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The mime type of the shared file.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "name",
+          "tags": [
+            {
+              "text": "0.2.0",
+              "name": "since"
+            },
+            {
+              "text": "\"image.png\"",
+              "name": "example"
+            },
+            {
+              "text": "\"document\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The name of the shared file with or without extension.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "uri",
+          "tags": [
+            {
+              "text": "0.2.0",
+              "name": "since"
+            },
+            {
+              "text": "[\"file:///path/to/file1.png\", \"file:///path/to/file2.txt\"]",
+              "name": "example"
+            },
+            {
+              "text": "[\"data:image/png;base64,...\"]",
+              "name": "example"
+            },
+            {
+              "text": "[\"/_share-file/file-123\", \"/_share-file/file-456\"]",
+              "name": "example"
+            }
+          ],
+          "docs": "The URI of the shared file.\n\nOn **Android** and **iOS**, this will contain the file paths or base64 encoded data URLs of the shared files.\nOn **Web**, this will contain cached file URLs that can be fetched directly.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

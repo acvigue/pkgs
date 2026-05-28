@@ -1,0 +1,94 @@
+{
+  "api": {
+    "name": "FileOpenerPlugin",
+    "slug": "fileopenerplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "openFile",
+        "signature": "(options: OpenFileOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "OpenFileOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Open a file with the default application.",
+        "complexTypes": [
+          "OpenFileOptions"
+        ],
+        "slug": "openfile"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "OpenFileOptions",
+      "slug": "openfileoptions",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "blob",
+          "tags": [
+            {
+              "text": "6.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The blob instance of the file to open.\n\nOnly available on Web.",
+          "complexTypes": [
+            "Blob"
+          ],
+          "type": "Blob"
+        },
+        {
+          "name": "path",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'content://com.android.providers.downloads.documents/document/msf%3A1000000073'",
+              "name": "example"
+            }
+          ],
+          "docs": "The path of the file.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "mimeType",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'image/jpeg'",
+              "name": "example"
+            }
+          ],
+          "docs": "The mime type of the file.\nIf not specified, the mime type will be determined.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

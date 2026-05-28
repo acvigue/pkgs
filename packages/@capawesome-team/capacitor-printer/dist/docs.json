@@ -1,0 +1,315 @@
+{
+  "api": {
+    "name": "PrinterPlugin",
+    "slug": "printerplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "printBase64",
+        "signature": "(options: PrintBase64Options) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PrintBase64Options"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.1.0"
+          }
+        ],
+        "docs": "Present the printing user interface to print files encoded as base64 strings.\n\n**Attention**: Large files can lead to app crashes. It's therefore recommended to use the `printFile` method instead.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PrintBase64Options"
+        ],
+        "slug": "printbase64"
+      },
+      {
+        "name": "printFile",
+        "signature": "(options: PrintFileOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PrintFileOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.1.0"
+          }
+        ],
+        "docs": "Present the printing user interface to print files.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PrintFileOptions"
+        ],
+        "slug": "printfile"
+      },
+      {
+        "name": "printHtml",
+        "signature": "(options: PrintHtmlOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PrintHtmlOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "5.0.0"
+          }
+        ],
+        "docs": "Present the printing user interface to print a html document.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PrintHtmlOptions"
+        ],
+        "slug": "printhtml"
+      },
+      {
+        "name": "printPdf",
+        "signature": "(options: PrintPdfOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PrintPdfOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "5.1.0"
+          }
+        ],
+        "docs": "Present the printing user interface to print a pdf document.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PrintPdfOptions"
+        ],
+        "slug": "printpdf"
+      },
+      {
+        "name": "printWebView",
+        "signature": "(options?: PrintOptions | undefined) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PrintOptions | undefined"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "5.0.0"
+          }
+        ],
+        "docs": "Present the printing user interface to print the web view content.\n\nYou can use a print style sheet to customize the print\noutput (see https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Printing).",
+        "complexTypes": [
+          "PrintWebViewOptions"
+        ],
+        "slug": "printwebview"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "PrintBase64Options",
+      "slug": "printbase64options",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "data",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "A valid base 64 encoded string.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "mimeType",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'application/pdf'",
+              "name": "example"
+            }
+          ],
+          "docs": "The mime type of the data.\n\nThe following mime types are supported: `application/pdf`, `image/gif`, `image/heic`, `image/heif`, `image/jpeg`, `image/png`.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PrintFileOptions",
+      "slug": "printfileoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "mimeType",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'application/pdf'",
+              "name": "example"
+            }
+          ],
+          "docs": "The mime type of the file.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "path",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'/data/user/0/com.example.plugin/cache/1738315112070.pdf'",
+              "name": "example"
+            }
+          ],
+          "docs": "The path to the file.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PrintHtmlOptions",
+      "slug": "printhtmloptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "5.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "html",
+          "tags": [
+            {
+              "text": "5.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The HTML content to print.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PrintPdfOptions",
+      "slug": "printpdfoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "5.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "path",
+          "tags": [
+            {
+              "text": "5.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The path to the pdf document on the device.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PrintOptions",
+      "slug": "printoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "5.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "name",
+          "tags": [
+            {
+              "text": "5.0.0",
+              "name": "since"
+            },
+            {
+              "text": "'Document'",
+              "name": "default"
+            }
+          ],
+          "docs": "The name of the print job.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [
+    {
+      "name": "PrintWebViewOptions",
+      "slug": "printwebviewoptions",
+      "docs": "",
+      "types": [
+        {
+          "text": "PrintOptions",
+          "complexTypes": [
+            "PrintOptions"
+          ]
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}

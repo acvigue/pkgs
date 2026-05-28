@@ -1,0 +1,353 @@
+{
+  "api": {
+    "name": "FormbricksPlugin",
+    "slug": "formbricksplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "logout",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Log out the current user and clear all attributes.",
+        "complexTypes": [],
+        "slug": "logout"
+      },
+      {
+        "name": "setAttribute",
+        "signature": "(options: SetAttributeOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetAttributeOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Set a single user attribute.",
+        "complexTypes": [
+          "SetAttributeOptions"
+        ],
+        "slug": "setattribute"
+      },
+      {
+        "name": "setAttributes",
+        "signature": "(options: SetAttributesOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetAttributesOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Set multiple user attributes at once.",
+        "complexTypes": [
+          "SetAttributesOptions"
+        ],
+        "slug": "setattributes"
+      },
+      {
+        "name": "setLanguage",
+        "signature": "(options: SetLanguageOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetLanguageOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Set the survey language.",
+        "complexTypes": [
+          "SetLanguageOptions"
+        ],
+        "slug": "setlanguage"
+      },
+      {
+        "name": "setUserId",
+        "signature": "(options: SetUserIdOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetUserIdOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Set the user ID of the current user.",
+        "complexTypes": [
+          "SetUserIdOptions"
+        ],
+        "slug": "setuserid"
+      },
+      {
+        "name": "setup",
+        "signature": "(options: SetupOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetupOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Setup the Formbricks SDK with the provided options.\n\n**Attention**: This method must be called before any other method.",
+        "complexTypes": [
+          "SetupOptions"
+        ],
+        "slug": "setup"
+      },
+      {
+        "name": "track",
+        "signature": "(options: TrackOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "TrackOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Track an action that may trigger a survey.",
+        "complexTypes": [
+          "TrackOptions"
+        ],
+        "slug": "track"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "SetAttributeOptions",
+      "slug": "setattributeoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "key",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The name of the attribute.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The value of the attribute.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SetAttributesOptions",
+      "slug": "setattributesoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "attributes",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The attributes to set.",
+          "complexTypes": [],
+          "type": "{ [key: string]: string; }"
+        }
+      ]
+    },
+    {
+      "name": "SetLanguageOptions",
+      "slug": "setlanguageoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "language",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The language code of the survey language (e.g. `de`).",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SetUserIdOptions",
+      "slug": "setuseridoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "userId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The user ID of the current user.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SetupOptions",
+      "slug": "setupoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "appUrl",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'https://app.formbricks.com'",
+              "name": "example"
+            }
+          ],
+          "docs": "The URL of your Formbricks instance.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "environmentId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The environment ID of your Formbricks project.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "TrackOptions",
+      "slug": "trackoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "action",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The name of the action to track.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

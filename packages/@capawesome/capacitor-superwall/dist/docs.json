@@ -1,0 +1,1866 @@
+{
+  "api": {
+    "name": "SuperwallPlugin",
+    "slug": "superwallplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "configure",
+        "signature": "(options: ConfigureOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "ConfigureOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Configure the Superwall SDK.\n\nThis method must be called once before all other methods.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "ConfigureOptions"
+        ],
+        "slug": "configure"
+      },
+      {
+        "name": "register",
+        "signature": "(options: RegisterOptions) => Promise<RegisterResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "RegisterOptions"
+          }
+        ],
+        "returns": "Promise<RegisterResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Register a placement and present a paywall if the user doesn't have an active subscription.\n\nThis is the primary method for feature gating and paywall presentation.\nThe feature closure will execute based on the gating mode:\n- Non-gated: Executes immediately\n- Gated: Executes after subscription or if already subscribed\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "RegisterResult",
+          "RegisterOptions"
+        ],
+        "slug": "register"
+      },
+      {
+        "name": "getPresentationResult",
+        "signature": "(options: GetPresentationResultOptions) => Promise<GetPresentationResultResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GetPresentationResultOptions"
+          }
+        ],
+        "returns": "Promise<GetPresentationResultResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Check if a paywall would be presented for a placement without actually presenting it.\n\nUseful for determining whether to show a feature or paywall before the user interacts.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GetPresentationResultResult",
+          "GetPresentationResultOptions"
+        ],
+        "slug": "getpresentationresult"
+      },
+      {
+        "name": "identify",
+        "signature": "(options: IdentifyOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "IdentifyOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Identify the current user with a unique ID.\n\nThis links the user ID to their anonymous alias for analytics and paywall assignments.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "IdentifyOptions"
+        ],
+        "slug": "identify"
+      },
+      {
+        "name": "reset",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Reset the user identity.\n\nThis rotates the anonymous user ID, clears local paywall assignments,\nand requires the SDK to re-download configuration.\nShould only be called on explicit logout.\n\nOnly available on Android and iOS.",
+        "complexTypes": [],
+        "slug": "reset"
+      },
+      {
+        "name": "getUserId",
+        "signature": "() => Promise<GetUserIdResult>",
+        "parameters": [],
+        "returns": "Promise<GetUserIdResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Get the current user ID.\n\nReturns the identified user ID if set, otherwise returns the anonymous ID.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GetUserIdResult"
+        ],
+        "slug": "getuserid"
+      },
+      {
+        "name": "getIsLoggedIn",
+        "signature": "() => Promise<GetIsLoggedInResult>",
+        "parameters": [],
+        "returns": "Promise<GetIsLoggedInResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Check if the user is logged in (identified).\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GetIsLoggedInResult"
+        ],
+        "slug": "getisloggedin"
+      },
+      {
+        "name": "setUserAttributes",
+        "signature": "(options: SetUserAttributesOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetUserAttributesOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Set custom user attributes for personalization and audience filtering.\n\nAttributes can be used in audience filters on the Superwall dashboard.\nKeys starting with `$` are reserved for Superwall use.\nArrays and nested structures are not supported.\nSet values to null to remove attributes.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "SetUserAttributesOptions"
+        ],
+        "slug": "setuserattributes"
+      },
+      {
+        "name": "handleDeepLink",
+        "signature": "(options: HandleDeepLinkOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "HandleDeepLinkOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Handle a deep link URL for paywall campaigns.\n\nThis processes deep links associated with Superwall campaigns\nconfigured on the dashboard.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "HandleDeepLinkOptions"
+        ],
+        "slug": "handledeeplink"
+      },
+      {
+        "name": "getSubscriptionStatus",
+        "signature": "() => Promise<GetSubscriptionStatusResult>",
+        "parameters": [],
+        "returns": "Promise<GetSubscriptionStatusResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Get the current subscription status.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GetSubscriptionStatusResult"
+        ],
+        "slug": "getsubscriptionstatus"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'superwallEvent', listenerFunc: (event: SuperwallEventInfo) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'superwallEvent'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: SuperwallEventInfo) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Add a listener for Superwall analytics events.\n\nThese events can be forwarded to your analytics platform.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "SuperwallEventInfo"
+        ],
+        "slug": "addlistenersuperwallevent-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'subscriptionStatusDidChange', listenerFunc: (event: SubscriptionStatusDidChangeEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'subscriptionStatusDidChange'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: SubscriptionStatusDidChangeEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Add a listener for subscription status changes.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "SubscriptionStatusDidChangeEvent"
+        ],
+        "slug": "addlistenersubscriptionstatusdidchange-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'paywallPresented', listenerFunc: (event: PaywallPresentedEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'paywallPresented'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: PaywallPresentedEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Add a listener for when a paywall is presented.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "PaywallPresentedEvent"
+        ],
+        "slug": "addlistenerpaywallpresented-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'paywallWillDismiss', listenerFunc: (event: PaywallWillDismissEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'paywallWillDismiss'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: PaywallWillDismissEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Add a listener for when a paywall will dismiss.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "PaywallWillDismissEvent"
+        ],
+        "slug": "addlistenerpaywallwilldismiss-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'paywallDismissed', listenerFunc: (event: PaywallDismissedEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'paywallDismissed'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: PaywallDismissedEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Add a listener for when a paywall is dismissed.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "PaywallDismissedEvent"
+        ],
+        "slug": "addlistenerpaywalldismissed-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'customPaywallAction', listenerFunc: (event: CustomPaywallActionEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'customPaywallAction'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: CustomPaywallActionEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Add a listener for custom paywall actions.\n\nTriggered when a user taps an element with the `data-pw-custom` attribute.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "CustomPaywallActionEvent"
+        ],
+        "slug": "addlistenercustompaywallaction-"
+      },
+      {
+        "name": "removeAllListeners",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Remove all listeners for this plugin.",
+        "complexTypes": [],
+        "slug": "removealllisteners"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "ConfigureOptions",
+      "slug": "configureoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "apiKey",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The Superwall API key from your dashboard.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "options",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Optional configuration options for the SDK.",
+          "complexTypes": [
+            "SuperwallOptions"
+          ],
+          "type": "SuperwallOptions"
+        }
+      ]
+    },
+    {
+      "name": "SuperwallOptions",
+      "slug": "superwalloptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "paywalls",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Paywall presentation and behavior options.",
+          "complexTypes": [
+            "PaywallOptions"
+          ],
+          "type": "PaywallOptions"
+        },
+        {
+          "name": "logging",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Logging configuration.",
+          "complexTypes": [
+            "LoggingOptions"
+          ],
+          "type": "LoggingOptions"
+        },
+        {
+          "name": "networkEnvironment",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "NetworkEnvironment.Release",
+              "name": "default"
+            }
+          ],
+          "docs": "Network environment for API requests.",
+          "complexTypes": [
+            "NetworkEnvironment"
+          ],
+          "type": "NetworkEnvironment"
+        },
+        {
+          "name": "localeIdentifier",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'en_US'",
+              "name": "example"
+            }
+          ],
+          "docs": "Override the locale identifier for localization.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "shouldObservePurchases",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            }
+          ],
+          "docs": "Observe external Google Play purchases.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "isExternalDataCollectionEnabled",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            }
+          ],
+          "docs": "Enable or disable external data collection for analytics.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "PaywallOptions",
+      "slug": "paywalloptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isHapticFeedbackEnabled",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            }
+          ],
+          "docs": "Enable haptic feedback on paywall interactions.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "shouldShowPurchaseFailureAlert",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            }
+          ],
+          "docs": "Show an alert when purchase restoration fails.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "shouldPreload",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            }
+          ],
+          "docs": "Preload paywalls during SDK initialization.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "automaticallyDismiss",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            }
+          ],
+          "docs": "Automatically dismiss paywall on purchase or restore.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "LoggingOptions",
+      "slug": "loggingoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "level",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "LogLevel.Warn",
+              "name": "default"
+            }
+          ],
+          "docs": "The log level for SDK logs.",
+          "complexTypes": [
+            "LogLevel"
+          ],
+          "type": "LogLevel"
+        },
+        {
+          "name": "scopes",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "[LogScope.All]",
+              "name": "default"
+            }
+          ],
+          "docs": "The log scopes to enable.",
+          "complexTypes": [
+            "LogScope"
+          ],
+          "type": "LogScope[] | undefined"
+        }
+      ]
+    },
+    {
+      "name": "RegisterResult",
+      "slug": "registerresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "result",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The result of the paywall presentation.",
+          "complexTypes": [
+            "PaywallResult"
+          ],
+          "type": "PaywallResult"
+        }
+      ]
+    },
+    {
+      "name": "RegisterOptions",
+      "slug": "registeroptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "placement",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'campaign_trigger'",
+              "name": "example"
+            }
+          ],
+          "docs": "The placement identifier configured in the Superwall dashboard.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "params",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "{ 'user_level': 5, 'gems': 100 }",
+              "name": "example"
+            }
+          ],
+          "docs": "Optional parameters for audience filtering.\n\nKeys starting with `$` are reserved for Superwall use.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, any>"
+        }
+      ]
+    },
+    {
+      "name": "GetPresentationResultResult",
+      "slug": "getpresentationresultresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "type",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The type of presentation result.",
+          "complexTypes": [
+            "PresentationResultType"
+          ],
+          "type": "PresentationResultType"
+        },
+        {
+          "name": "experiment",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Experiment information if the result is a paywall or holdout.",
+          "complexTypes": [
+            "Experiment"
+          ],
+          "type": "Experiment"
+        }
+      ]
+    },
+    {
+      "name": "Experiment",
+      "slug": "experiment",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The unique identifier for the experiment.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "variant",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The variant assigned to the user.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "GetPresentationResultOptions",
+      "slug": "getpresentationresultoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "placement",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'campaign_trigger'",
+              "name": "example"
+            }
+          ],
+          "docs": "The placement identifier to check.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "params",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Optional parameters for audience filtering.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, any>"
+        }
+      ]
+    },
+    {
+      "name": "IdentifyOptions",
+      "slug": "identifyoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "userId",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The unique user ID to identify the user.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "options",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Additional options for identification.",
+          "complexTypes": [
+            "IdentifyOptionsConfig"
+          ],
+          "type": "IdentifyOptionsConfig"
+        }
+      ]
+    },
+    {
+      "name": "IdentifyOptionsConfig",
+      "slug": "identifyoptionsconfig",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "restorePaywallAssignments",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            }
+          ],
+          "docs": "Restore paywall assignments from the server.\n\nSet to true when switching accounts to restore assignments.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "GetUserIdResult",
+      "slug": "getuseridresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "userId",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The current user ID (identified or anonymous).",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "GetIsLoggedInResult",
+      "slug": "getisloggedinresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isLoggedIn",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether the user is logged in (identified).",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "SetUserAttributesOptions",
+      "slug": "setuserattributesoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "attributes",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "{ 'username': 'john_doe', 'age': 25, 'premium': true }",
+              "name": "example"
+            }
+          ],
+          "docs": "User attributes as key-value pairs.\n\nKeys starting with `$` are reserved.\nSet values to null to remove attributes.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, any>"
+        }
+      ]
+    },
+    {
+      "name": "HandleDeepLinkOptions",
+      "slug": "handledeeplinkoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "url",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'myapp://campaign/special-offer'",
+              "name": "example"
+            }
+          ],
+          "docs": "The deep link URL to handle.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "GetSubscriptionStatusResult",
+      "slug": "getsubscriptionstatusresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "status",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The current subscription status.",
+          "complexTypes": [
+            "SubscriptionStatus"
+          ],
+          "type": "SubscriptionStatus"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    },
+    {
+      "name": "SuperwallEventInfo",
+      "slug": "superwalleventinfo",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "type",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The type of Superwall event.",
+          "complexTypes": [
+            "SuperwallEventType"
+          ],
+          "type": "SuperwallEventType"
+        },
+        {
+          "name": "data",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Additional event data as key-value pairs.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, any>"
+        }
+      ]
+    },
+    {
+      "name": "SubscriptionStatusDidChangeEvent",
+      "slug": "subscriptionstatusdidchangeevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "status",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The new subscription status.",
+          "complexTypes": [
+            "SubscriptionStatus"
+          ],
+          "type": "SubscriptionStatus"
+        }
+      ]
+    },
+    {
+      "name": "PaywallPresentedEvent",
+      "slug": "paywallpresentedevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "paywallInfo",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Information about the presented paywall.",
+          "complexTypes": [
+            "PaywallInfo"
+          ],
+          "type": "PaywallInfo"
+        }
+      ]
+    },
+    {
+      "name": "PaywallInfo",
+      "slug": "paywallinfo",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The unique identifier for the paywall.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "placement",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The placement identifier.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "experiment",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Experiment information if the paywall is part of an A/B test.",
+          "complexTypes": [
+            "Experiment"
+          ],
+          "type": "Experiment"
+        },
+        {
+          "name": "data",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Additional paywall metadata.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, any>"
+        }
+      ]
+    },
+    {
+      "name": "PaywallWillDismissEvent",
+      "slug": "paywallwilldismissevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "paywallInfo",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Information about the paywall being dismissed.",
+          "complexTypes": [
+            "PaywallInfo"
+          ],
+          "type": "PaywallInfo"
+        }
+      ]
+    },
+    {
+      "name": "PaywallDismissedEvent",
+      "slug": "paywalldismissedevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "paywallInfo",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Information about the dismissed paywall.",
+          "complexTypes": [
+            "PaywallInfo"
+          ],
+          "type": "PaywallInfo"
+        }
+      ]
+    },
+    {
+      "name": "CustomPaywallActionEvent",
+      "slug": "custompaywallactionevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "name",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The name of the custom action.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "LogLevel",
+      "slug": "loglevel",
+      "members": [
+        {
+          "name": "Debug",
+          "value": "'DEBUG'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Debug level logging."
+        },
+        {
+          "name": "Info",
+          "value": "'INFO'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Info level logging."
+        },
+        {
+          "name": "Warn",
+          "value": "'WARN'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Warning level logging."
+        },
+        {
+          "name": "Error",
+          "value": "'ERROR'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Error level logging."
+        }
+      ]
+    },
+    {
+      "name": "LogScope",
+      "slug": "logscope",
+      "members": [
+        {
+          "name": "All",
+          "value": "'ALL'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "All log scopes."
+        },
+        {
+          "name": "Analytics",
+          "value": "'ANALYTICS'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Analytics related logs."
+        },
+        {
+          "name": "Config",
+          "value": "'CONFIG'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Configuration related logs."
+        },
+        {
+          "name": "Events",
+          "value": "'EVENTS'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Event tracking logs."
+        },
+        {
+          "name": "Paywalls",
+          "value": "'PAYWALLS'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Paywall related logs."
+        },
+        {
+          "name": "Purchases",
+          "value": "'PURCHASES'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Purchase related logs."
+        }
+      ]
+    },
+    {
+      "name": "NetworkEnvironment",
+      "slug": "networkenvironment",
+      "members": [
+        {
+          "name": "Release",
+          "value": "'RELEASE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Production environment."
+        },
+        {
+          "name": "Developer",
+          "value": "'DEVELOPER'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Development environment for testing."
+        }
+      ]
+    },
+    {
+      "name": "PaywallResult",
+      "slug": "paywallresult",
+      "members": [
+        {
+          "name": "Purchased",
+          "value": "'PURCHASED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "User completed a purchase."
+        },
+        {
+          "name": "Cancelled",
+          "value": "'CANCELLED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "User cancelled the paywall."
+        },
+        {
+          "name": "Restored",
+          "value": "'RESTORED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "User restored purchases."
+        }
+      ]
+    },
+    {
+      "name": "PresentationResultType",
+      "slug": "presentationresulttype",
+      "members": [
+        {
+          "name": "PlacementNotFound",
+          "value": "'PLACEMENT_NOT_FOUND'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The placement was not found."
+        },
+        {
+          "name": "NoAudienceMatch",
+          "value": "'NO_AUDIENCE_MATCH'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "No audience matched for this placement."
+        },
+        {
+          "name": "Paywall",
+          "value": "'PAYWALL'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "A paywall would be presented."
+        },
+        {
+          "name": "Holdout",
+          "value": "'HOLDOUT'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "User is in a holdout group."
+        },
+        {
+          "name": "PaywallNotAvailable",
+          "value": "'PAYWALL_NOT_AVAILABLE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Paywall is not available."
+        }
+      ]
+    },
+    {
+      "name": "SubscriptionStatus",
+      "slug": "subscriptionstatus",
+      "members": [
+        {
+          "name": "Unknown",
+          "value": "'UNKNOWN'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Subscription status is unknown."
+        },
+        {
+          "name": "Active",
+          "value": "'ACTIVE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "User has an active subscription."
+        },
+        {
+          "name": "Inactive",
+          "value": "'INACTIVE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "User does not have an active subscription."
+        }
+      ]
+    },
+    {
+      "name": "SuperwallEventType",
+      "slug": "superwalleventtype",
+      "members": [
+        {
+          "name": "FirstSeen",
+          "value": "'FIRST_SEEN'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "First time user is seen."
+        },
+        {
+          "name": "AppOpen",
+          "value": "'APP_OPEN'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "App was opened."
+        },
+        {
+          "name": "AppLaunch",
+          "value": "'APP_LAUNCH'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "App was launched."
+        },
+        {
+          "name": "AppClose",
+          "value": "'APP_CLOSE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "App was closed."
+        },
+        {
+          "name": "SessionStart",
+          "value": "'SESSION_START'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Session started."
+        },
+        {
+          "name": "DeepLink",
+          "value": "'DEEP_LINK'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Deep link was opened."
+        },
+        {
+          "name": "TriggerFire",
+          "value": "'TRIGGER_FIRE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Trigger was fired."
+        },
+        {
+          "name": "PaywallOpen",
+          "value": "'PAYWALL_OPEN'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Paywall was opened."
+        },
+        {
+          "name": "PaywallClose",
+          "value": "'PAYWALL_CLOSE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Paywall was closed."
+        },
+        {
+          "name": "PaywallDecline",
+          "value": "'PAYWALL_DECLINE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Paywall was declined."
+        },
+        {
+          "name": "TransactionStart",
+          "value": "'TRANSACTION_START'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Transaction started."
+        },
+        {
+          "name": "TransactionComplete",
+          "value": "'TRANSACTION_COMPLETE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Transaction completed."
+        },
+        {
+          "name": "TransactionFail",
+          "value": "'TRANSACTION_FAIL'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Transaction failed."
+        },
+        {
+          "name": "TransactionAbandon",
+          "value": "'TRANSACTION_ABANDON'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Transaction was abandoned."
+        },
+        {
+          "name": "TransactionRestore",
+          "value": "'TRANSACTION_RESTORE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Transaction restore."
+        },
+        {
+          "name": "TransactionTimeout",
+          "value": "'TRANSACTION_TIMEOUT'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Transaction timeout."
+        },
+        {
+          "name": "SubscriptionStart",
+          "value": "'SUBSCRIPTION_START'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Subscription started."
+        },
+        {
+          "name": "FreeTrialStart",
+          "value": "'FREE_TRIAL_START'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Free trial started."
+        },
+        {
+          "name": "SubscriptionStatusDidChange",
+          "value": "'SUBSCRIPTION_STATUS_DID_CHANGE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Subscription status changed."
+        }
+      ]
+    }
+  ],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

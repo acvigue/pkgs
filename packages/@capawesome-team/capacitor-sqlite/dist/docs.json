@@ -1,0 +1,968 @@
+{
+  "api": {
+    "name": "SqlitePlugin",
+    "slug": "sqliteplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "beginTransaction",
+        "signature": "(options: BeginTransactionOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "BeginTransactionOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Begin a transaction on the specified database.",
+        "complexTypes": [
+          "BeginTransactionOptions"
+        ],
+        "slug": "begintransaction"
+      },
+      {
+        "name": "changeEncryptionKey",
+        "signature": "(options: ChangeEncryptionKeyOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "ChangeEncryptionKeyOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Change the encryption key of the database.\n\n**Attention**: This must be called after opening the database with the current encryption key.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "ChangeEncryptionKeyOptions"
+        ],
+        "slug": "changeencryptionkey"
+      },
+      {
+        "name": "close",
+        "signature": "(options: CloseOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "CloseOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Close the specified database.",
+        "complexTypes": [
+          "CloseOptions"
+        ],
+        "slug": "close"
+      },
+      {
+        "name": "commitTransaction",
+        "signature": "(options: CommitTransactionOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "CommitTransactionOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Commit the current transaction on the specified database.",
+        "complexTypes": [
+          "CommitTransactionOptions"
+        ],
+        "slug": "committransaction"
+      },
+      {
+        "name": "execute",
+        "signature": "(options: ExecuteOptions) => Promise<ExecuteResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "ExecuteOptions"
+          }
+        ],
+        "returns": "Promise<ExecuteResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Execute a single SQL statement on the specified database.\n\nThis method can be used to execute any SQL statement, including `INSERT`, `UPDATE`, `DELETE`, and `CREATE TABLE`.",
+        "complexTypes": [
+          "ExecuteResult",
+          "ExecuteOptions"
+        ],
+        "slug": "execute"
+      },
+      {
+        "name": "getVersion",
+        "signature": "() => Promise<GetVersionResult>",
+        "parameters": [],
+        "returns": "Promise<GetVersionResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Get the version of the SQLite library used by the plugin.\n\nTo get the version of the database schema, simply run the `PRAGMA user_version;` command.",
+        "complexTypes": [
+          "GetVersionResult"
+        ],
+        "slug": "getversion"
+      },
+      {
+        "name": "initialize",
+        "signature": "(options?: InitializeOptions | undefined) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "InitializeOptions | undefined"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.3"
+          }
+        ],
+        "docs": "Initialize the plugin before any other method is called.\n\nUse this method to customize the plugin's behavior.\nIf this method is not called, the plugin will be automatically\ninitialized with default settings on the first call to any other method.\n\nOn **Android** and **iOS**, this method is a no-op.\n\nOn **Web**, this method allows you to pass a `Worker` instance\nthat will be used for the SQLite WebAssembly initialization.",
+        "complexTypes": [
+          "InitializeOptions"
+        ],
+        "slug": "initialize"
+      },
+      {
+        "name": "open",
+        "signature": "(options?: OpenOptions | undefined) => Promise<OpenResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "OpenOptions | undefined"
+          }
+        ],
+        "returns": "Promise<OpenResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Open a database with the specified options.\n\nThis method can be used to open an existing database or create a new one.",
+        "complexTypes": [
+          "OpenResult",
+          "OpenOptions"
+        ],
+        "slug": "open"
+      },
+      {
+        "name": "query",
+        "signature": "(options: QueryOptions) => Promise<QueryResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "QueryOptions"
+          }
+        ],
+        "returns": "Promise<QueryResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Query the database and return the result set.\n\nThis method can be used to execute `SELECT` statements and retrieve the result set.",
+        "complexTypes": [
+          "QueryResult",
+          "QueryOptions"
+        ],
+        "slug": "query"
+      },
+      {
+        "name": "rollbackTransaction",
+        "signature": "(options: RollbackTransactionOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "RollbackTransactionOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Rollback the current transaction on the specified database.\n\nThis method will undo all changes made in the current transaction.",
+        "complexTypes": [
+          "RollbackTransactionOptions"
+        ],
+        "slug": "rollbacktransaction"
+      },
+      {
+        "name": "vacuum",
+        "signature": "(options: VacuumOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "VacuumOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Runs the [VACUUM](https://www.sqlite.org/lang_vacuum.html) command to rebuild the database file.\n\nThis command can be used to reclaim unused space and optimize the database file.",
+        "complexTypes": [
+          "VacuumOptions"
+        ],
+        "slug": "vacuum"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "BeginTransactionOptions",
+      "slug": "begintransactionoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "databaseId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"a3c0fcd4-6362-4aac-8cc9-a5e562dd47c9\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The unique identifier for the database to begin a transaction on.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ChangeEncryptionKeyOptions",
+      "slug": "changeencryptionkeyoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "databaseId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"a3c0fcd4-6362-4aac-8cc9-a5e562dd47c9\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The unique identifier for the database to change the encryption key for.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "encryptionKey",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"secret\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The new encryption key to set for the database.\n\n**Attention:** It's recommended to use a strong encryption key to protect\nsensitive data. This key should be kept secret and not hard-coded in your application.\nIf you lose the encryption key, you will not be able to access the data in the database.\n\n**Tip:** Use the [Secure Preferences](https://capawesome.io/plugins/secure-preferences/)\nplugin to securely store the encryption key.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "CloseOptions",
+      "slug": "closeoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "databaseId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"a3c0fcd4-6362-4aac-8cc9-a5e562dd47c9\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The unique identifier for the database to close.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "CommitTransactionOptions",
+      "slug": "committransactionoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "databaseId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The unique identifier for the database to commit a transaction on.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ExecuteResult",
+      "slug": "executeresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "changes",
+          "tags": [
+            {
+              "text": "0.1.1",
+              "name": "since"
+            },
+            {
+              "text": "3",
+              "name": "example"
+            }
+          ],
+          "docs": "The number of rows modified by the statement.\n\nThis property is set for `INSERT`, `UPDATE`, and `DELETE` statements.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "rowId",
+          "tags": [
+            {
+              "text": "0.1.1",
+              "name": "since"
+            },
+            {
+              "text": "42",
+              "name": "example"
+            }
+          ],
+          "docs": "The row ID of the last inserted row.\n\nThis property is only set when executing an `INSERT` statement.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "ExecuteOptions",
+      "slug": "executeoptions",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "databaseId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The unique identifier for the database to execute the statement on.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "returnChanges",
+          "tags": [
+            {
+              "text": "0.1.2",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "false",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether to return the number of rows modified by the statement.\n\nDisabling this option can improve performance for statements\nthat do not require the number of modified rows.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "returnRowId",
+          "tags": [
+            {
+              "text": "0.1.2",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "false",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether to return the row ID of the last inserted row.\n\nDisabling this option can improve performance for statements\nthat do not require the row ID of the last inserted row.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "statement",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The SQL statement to execute.\n\nThis can be any valid SQL statement, such as `INSERT`, `UPDATE`, `DELETE`, or `CREATE TABLE`.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "values",
+          "tags": [],
+          "docs": "Only available on Android.",
+          "complexTypes": [
+            "Value"
+          ],
+          "type": "Value[] | undefined"
+        }
+      ]
+    },
+    {
+      "name": "GetVersionResult",
+      "slug": "getversionresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "version",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"3.50.0\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The version of the SQLite library used by the plugin.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "InitializeOptions",
+      "slug": "initializeoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.3",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "worker",
+          "tags": [
+            {
+              "text": "0.1.3",
+              "name": "since"
+            }
+          ],
+          "docs": "The Worker to use for the SQLite WebAssembly initialization.\n\nIf provided, this worker will be passed to the sqlite3Worker1Promiser method\nfor initializing the SQLite WebAssembly module in the web implementation.\n\nOnly available on Web.",
+          "complexTypes": [
+            "Worker"
+          ],
+          "type": "Worker"
+        }
+      ]
+    },
+    {
+      "name": "OpenResult",
+      "slug": "openresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "databaseId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "A unique identifier for the opened database.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "OpenOptions",
+      "slug": "openoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "encryptionKey",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The encryption key to use for the database.\n\nIf provided, the database will be opened as an encrypted database using the specified key.\nIf not provided, the database will be opened as an unencrypted database.\n\n**Attention:** It's recommended to use a strong encryption key to protect\nsensitive data. This key should be kept secret and not hard-coded in your application.\nIf you lose the encryption key, you will not be able to access the data in the database.\n\n**Tip:** Use the [Secure Preferences](https://capawesome.io/plugins/secure-preferences/)\nplugin to securely store the encryption key.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "readOnly",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether the database should be opened in read-only mode.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "path",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'/data/user/0/com.example.plugin/cache/data.sqlite3'",
+              "name": "example"
+            },
+            {
+              "text": "'mydb.sqlite3'",
+              "name": "example"
+            }
+          ],
+          "docs": "The path to the database file.\n\nIf no file exists at the specified path, a new file will be created.\nIf no path or URL is provided, the plugin will create a new in-memory database.\n\nOn **Android**, the path can either be a simple filename or a file URI. If a simple\nfilename is provided, the plugin will create the database in the default database directory\n(see [getDatabasePath](https://developer.android.com/reference/android/content/Context#getDatabasePath(java.lang.String))).\nOn **iOS**, the path can either be a simple filename or a file URL. If a simple\nfilename is provided, the plugin will create the database in the default documents directory\n(see [documentsDirectory](https://developer.apple.com/documentation/foundation/url/documentsdirectory)).\nOn **Web**, the path should be a simple filename without a directory (e.g., `mydb.sqlite3`).",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "upgradeStatements",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "[{ version: 1, statements: ['ALTER TABLE users ADD COLUMN age INTEGER'] }]",
+              "name": "example"
+            }
+          ],
+          "docs": "An array of upgrade statements to apply when opening the database.\n\nEach statement should specify the version of the database schema it\napplies to and the SQL statements to execute for the upgrade.\n\nThe current version of the database schema can be checked using\nthe `PRAGMA user_version;` command.",
+          "complexTypes": [
+            "UpgradeStatement"
+          ],
+          "type": "UpgradeStatement[] | undefined"
+        },
+        {
+          "name": "version",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "1",
+              "name": "example"
+            }
+          ],
+          "docs": "The version of the database schema.\n\nIf provided, the plugin will check the schema version and apply migrations if necessary.\nIf not provided, the latest version of the upgrade statements will be used, if any.\nIf neither `version` nor `upgradeStatements` are provided, the database version will not be managed by the plugin.\n\n**Attention:** The version must be 1 or higher.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "UpgradeStatement",
+      "slug": "upgradestatement",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "version",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "1",
+              "name": "example"
+            }
+          ],
+          "docs": "The version of the database schema that this statement applies to.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "statements",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "['ALTER TABLE users ADD COLUMN age INTEGER']",
+              "name": "example"
+            }
+          ],
+          "docs": "The SQL statement to execute for the upgrade.\n\nThis can be any valid SQL statement, such as `ALTER TABLE`, `CREATE TABLE`, or `INSERT`.",
+          "complexTypes": [],
+          "type": "string[]"
+        }
+      ]
+    },
+    {
+      "name": "QueryResult",
+      "slug": "queryresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "columns",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "['id', 'name', 'age']",
+              "name": "example"
+            },
+            {
+              "text": "[]",
+              "name": "default"
+            }
+          ],
+          "docs": "The column names in the result set.",
+          "complexTypes": [],
+          "type": "string[]"
+        },
+        {
+          "name": "rows",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "[[1, 'Alice', 30], [2, 'Bob', 25]]",
+              "name": "example"
+            },
+            {
+              "text": "[]",
+              "name": "default"
+            }
+          ],
+          "docs": "The rows returned by the query.\n\nEach row is represented as an object where the keys are column names and the values are the corresponding values in that row.",
+          "complexTypes": [
+            "Value"
+          ],
+          "type": "Value[][]"
+        }
+      ]
+    },
+    {
+      "name": "QueryOptions",
+      "slug": "queryoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "databaseId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The unique identifier for the database to query.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "statement",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'SELECT * FROM users WHERE age > ?'",
+              "name": "example"
+            }
+          ],
+          "docs": "The SQL statement to execute for the query.\n\nThis should be a `SELECT` statement.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "values",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "[30]",
+              "name": "example"
+            },
+            {
+              "text": "['Alice']",
+              "name": "example"
+            },
+            {
+              "text": "[[...new Uint8Array(await new Blob(['This is a test!']).arrayBuffer())]]",
+              "name": "example"
+            },
+            {
+              "text": "[]",
+              "name": "default"
+            }
+          ],
+          "docs": "An array of values to bind to the SQL statement.\n\nEach value corresponds to a placeholder in the SQL statement.",
+          "complexTypes": [
+            "Value"
+          ],
+          "type": "Value[] | undefined"
+        }
+      ]
+    },
+    {
+      "name": "RollbackTransactionOptions",
+      "slug": "rollbacktransactionoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "databaseId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"a3c0fcd4-6362-4aac-8cc9-a5e562dd47c9\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The unique identifier for the database to rollback a transaction on.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "VacuumOptions",
+      "slug": "vacuumoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "databaseId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"a3c0fcd4-6362-4aac-8cc9-a5e562dd47c9\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The unique identifier for the database to run the VACUUM command on.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [
+    {
+      "name": "Value",
+      "slug": "value",
+      "docs": "Represents a value that can be used in SQL statements.\n\nThis can include strings, numbers, arrays of numbers (for BLOBs), or `null`.\n\n**Attention:** On Web, arrays of numbers (BLOBs) are not supported.",
+      "types": [
+        {
+          "text": "string",
+          "complexTypes": []
+        },
+        {
+          "text": "number",
+          "complexTypes": []
+        },
+        {
+          "text": "number[]",
+          "complexTypes": []
+        },
+        {
+          "text": "null",
+          "complexTypes": []
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}

@@ -1,0 +1,217 @@
+{
+  "api": {
+    "name": "ScreenOrientationPlugin",
+    "slug": "screenorientationplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "lock",
+        "signature": "(options?: LockOptions | undefined) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "LockOptions | undefined"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Locks the device orientation.",
+        "complexTypes": [
+          "LockOptions"
+        ],
+        "slug": "lock"
+      },
+      {
+        "name": "unlock",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Unlocks the device orientation.",
+        "complexTypes": [],
+        "slug": "unlock"
+      },
+      {
+        "name": "getCurrentOrientation",
+        "signature": "() => Promise<GetCurrentOrientationResult>",
+        "parameters": [],
+        "returns": "Promise<GetCurrentOrientationResult>",
+        "tags": [],
+        "docs": "Gets the current device orientation type.",
+        "complexTypes": [
+          "GetCurrentOrientationResult"
+        ],
+        "slug": "getcurrentorientation"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'screenOrientationChange', listenerFunc: ScreenOrientationChangeListener) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'screenOrientationChange'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "ScreenOrientationChangeListener"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [],
+        "docs": "Listen for screen orientation changes.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "ScreenOrientationChangeListener"
+        ],
+        "slug": "addlistenerscreenorientationchange-"
+      },
+      {
+        "name": "removeAllListeners",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "Remove all listeners for this plugin.",
+        "complexTypes": [],
+        "slug": "removealllisteners"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "LockOptions",
+      "slug": "lockoptions",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "type",
+          "tags": [],
+          "docs": "The orientation lock type.",
+          "complexTypes": [
+            "OrientationType"
+          ],
+          "type": "OrientationType"
+        }
+      ]
+    },
+    {
+      "name": "GetCurrentOrientationResult",
+      "slug": "getcurrentorientationresult",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "type",
+          "tags": [],
+          "docs": "The current orientation type.",
+          "complexTypes": [
+            "OrientationType"
+          ],
+          "type": "OrientationType"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    },
+    {
+      "name": "ScreenOrientationChange",
+      "slug": "screenorientationchange",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "type",
+          "tags": [],
+          "docs": "The current orientation type.",
+          "complexTypes": [
+            "OrientationType"
+          ],
+          "type": "OrientationType"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "OrientationType",
+      "slug": "orientationtype",
+      "members": [
+        {
+          "name": "LANDSCAPE",
+          "value": "'landscape'",
+          "tags": [],
+          "docs": "The orientation is either landscape-primary or landscape-secondary."
+        },
+        {
+          "name": "LANDSCAPE_PRIMARY",
+          "value": "'landscape-primary'",
+          "tags": [],
+          "docs": "The orientation is in the primary landscape mode."
+        },
+        {
+          "name": "LANDSCAPE_SECONDARY",
+          "value": "'landscape-secondary'",
+          "tags": [],
+          "docs": "The orientation is in the secondary landscape mode."
+        },
+        {
+          "name": "PORTRAIT",
+          "value": "'portrait'",
+          "tags": [],
+          "docs": "The orientation is either portrait-primary or portrait-secondary."
+        },
+        {
+          "name": "PORTRAIT_PRIMARY",
+          "value": "'portrait-primary'",
+          "tags": [],
+          "docs": "The orientation is in the primary portrait mode."
+        },
+        {
+          "name": "PORTRAIT_SECONDARY",
+          "value": "'portrait-secondary'",
+          "tags": [],
+          "docs": "The orientation is in the secondary portrait mode."
+        }
+      ]
+    }
+  ],
+  "typeAliases": [
+    {
+      "name": "ScreenOrientationChangeListener",
+      "slug": "screenorientationchangelistener",
+      "docs": "Callback to receive the screen orientation change notifications.",
+      "types": [
+        {
+          "text": "(change: ScreenOrientationChange): void",
+          "complexTypes": [
+            "ScreenOrientationChange"
+          ]
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}

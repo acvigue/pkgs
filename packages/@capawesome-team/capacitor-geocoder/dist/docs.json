@@ -1,0 +1,460 @@
+{
+  "api": {
+    "name": "GeocoderPlugin",
+    "slug": "geocoderplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "geocode",
+        "signature": "(options: GeocodeOptions) => Promise<GeocodeResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GeocodeOptions"
+          }
+        ],
+        "returns": "Promise<GeocodeResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Translate an address into geographic coordinates.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GeocodeResult",
+          "GeocodeOptions"
+        ],
+        "slug": "geocode"
+      },
+      {
+        "name": "geodecode",
+        "signature": "(options: GeodecodeOptions) => Promise<GeodecodeResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GeodecodeOptions"
+          }
+        ],
+        "returns": "Promise<GeodecodeResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Translate geographic coordinates into a human-readable address.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GeodecodeResult",
+          "GeodecodeOptions"
+        ],
+        "slug": "geodecode"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "GeocodeResult",
+      "slug": "geocoderesult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "latitude",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The latitude of the geocoded location.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "longitude",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The longitude of the geocoded location.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "GeocodeOptions",
+      "slug": "geocodeoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "address",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The address to geocode.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"en-US\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The locale (BCP 47 language tag) to use for the geocoding request.\n\nBy default, the device's locale is used.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "webApiKey",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The API key to use for the geocoding service.\n\nOnly available on Web.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "webProvider",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'openstreetmaps'",
+              "name": "default"
+            }
+          ],
+          "docs": "The provider to use for the geocoding service.\n\nOnly available on Web.",
+          "complexTypes": [],
+          "type": "'googlemaps' | 'openstreetmaps' | undefined"
+        },
+        {
+          "name": "webUserAgent",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'my-geocoder-app/1.0 (https://example.com/contact)'",
+              "name": "example"
+            }
+          ],
+          "docs": "The User-Agent identifying your application.\n\nOnly available on the web.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "GeodecodeResult",
+      "slug": "geodecoderesult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "addresses",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The list of addresses that match the given coordinates.\n\nThe number of addresses returned is limited by the `limit` option.",
+          "complexTypes": [
+            "Address"
+          ],
+          "type": "Address[]"
+        }
+      ]
+    },
+    {
+      "name": "Address",
+      "slug": "address",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "adminArea",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"CA\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The administrative area (e.g. state or province) of the address.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "addressLines",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "[\"101 Reykjavík\", \"Iceland\"]",
+              "name": "example"
+            }
+          ],
+          "docs": "The lines of the address.",
+          "complexTypes": [],
+          "type": "string[] | undefined"
+        },
+        {
+          "name": "countryCode",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"US\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The country code of the address.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "countryName",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"Iceland\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The name of the country.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "phoneNumber",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"+354 123 4567\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The phone number of the address.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "postalCode",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"94110\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The postal code of the address.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "subAdminArea",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"Santa Clara County\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The sub-administrative area (e.g. county) of the address.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "url",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"https://example.com\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The URL of the address.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "GeodecodeOptions",
+      "slug": "geodecodeoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "latitude",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The latitude of the location to reverse geocode.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "limit",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "10",
+              "name": "example"
+            },
+            {
+              "text": "5",
+              "name": "default"
+            }
+          ],
+          "docs": "The maximum number of results to return.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "longitude",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The longitude of the location to reverse geocode.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "webApiKey",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The API key to use for the geocoding service.\n\nOnly available on Web.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "webProvider",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'openstreetmaps'",
+              "name": "default"
+            }
+          ],
+          "docs": "The provider to use for the geocoding service.\n\nOnly available on Web.",
+          "complexTypes": [],
+          "type": "'googlemaps' | 'openstreetmaps' | undefined"
+        },
+        {
+          "name": "webUserAgent",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'my-geocoder-app/1.0 (https://example.com/contact)'",
+              "name": "example"
+            }
+          ],
+          "docs": "The User-Agent identifying your application.\n\nOnly needed if `webProvider` is set to `openstreetmaps` which uses the Nominatim service\n(see https://operations.osmfoundation.org/policies/nominatim/). The goal is to be able to\nlimit the number of requests per application.\n\nOnly available on the web.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

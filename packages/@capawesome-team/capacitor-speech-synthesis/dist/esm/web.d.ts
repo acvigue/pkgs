@@ -1,0 +1,34 @@
+import { WebPlugin } from '@capacitor/core';
+import type { ActivateAudioSessionOptions, GetLanguagesResult, GetVoicesResult, IsAvailableResult, IsLanguageAvailableOption, IsLanguageAvailableResult, IsSpeakingResult, IsVoiceAvailableOption, IsVoiceAvailableResult, SpeakOptions, SpeakResult, SpeechSynthesisPlugin, SynthesizeToFileOptions, SynthesizeToFileResult } from './definitions';
+export declare class SpeechSynthesisWeb extends WebPlugin implements SpeechSynthesisPlugin {
+    private static readonly eventBoundary;
+    private static readonly eventEnd;
+    private static readonly eventError;
+    private static readonly eventStart;
+    private readonly _isAvailable;
+    private readonly beforeunloadListener;
+    activateAudioSession(_options: ActivateAudioSessionOptions): Promise<void>;
+    cancel(): Promise<void>;
+    deactivateAudioSession(): Promise<void>;
+    getLanguages(): Promise<GetLanguagesResult>;
+    getVoices(): Promise<GetVoicesResult>;
+    initialize(): Promise<void>;
+    isAvailable(): Promise<IsAvailableResult>;
+    isSpeaking(): Promise<IsSpeakingResult>;
+    isLanguageAvailable(options: IsLanguageAvailableOption): Promise<IsLanguageAvailableResult>;
+    isVoiceAvailable(options: IsVoiceAvailableOption): Promise<IsVoiceAvailableResult>;
+    pause(): Promise<void>;
+    resume(): Promise<void>;
+    speak(options: SpeakOptions): Promise<SpeakResult>;
+    synthesizeToFile(_options: SynthesizeToFileOptions): Promise<SynthesizeToFileResult>;
+    private createSpeechSynthesisUtterance;
+    private createUnavailableException;
+    private createUnimplementedException;
+    private getSpeechSynthesisVoices;
+    private getWordAtIndex;
+    private notifyBoundaryListeners;
+    private notifyEndListeners;
+    private notifyErrorListeners;
+    private notifyStartListeners;
+    private wait;
+}

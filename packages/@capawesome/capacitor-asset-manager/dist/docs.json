@@ -1,0 +1,304 @@
+{
+  "api": {
+    "name": "AssetManagerPlugin",
+    "slug": "assetmanagerplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "copy",
+        "signature": "(options: CopyOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "CopyOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Copy a file or directory from the app bundle to the app's data directory.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "CopyOptions"
+        ],
+        "slug": "copy"
+      },
+      {
+        "name": "list",
+        "signature": "(options?: ListOptions | undefined) => Promise<ListResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "ListOptions | undefined"
+          }
+        ],
+        "returns": "Promise<ListResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "List files in a directory.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "ListResult",
+          "ListOptions"
+        ],
+        "slug": "list"
+      },
+      {
+        "name": "read",
+        "signature": "(options: ReadOptions) => Promise<ReadResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "ReadOptions"
+          }
+        ],
+        "returns": "Promise<ReadResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Read a file from the app bundle.\n\n**Attention**: Reading large files can cause out of memory (OOM) issues.\nIt is therefore recommended to copy files to the app's data directory\nusing the `copy` method and read them from there using the [fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "ReadResult",
+          "ReadOptions"
+        ],
+        "slug": "read"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "CopyOptions",
+      "slug": "copyoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "from",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "'public/index.html'",
+              "name": "example"
+            },
+            {
+              "text": "'capacitor.config.json'",
+              "name": "example"
+            }
+          ],
+          "docs": "The source path to copy from.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The destination path to copy to.\n\n**Tip**: Generate this path using the [`getUri(...)`](https://capacitorjs.com/docs/apis/filesystem#geturi) method\nof the Capacitor Filesystem plugin.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ListResult",
+      "slug": "listresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "files",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "['/private/var/containers/Bundle/Application/D83E2C08-BBA1-4963-8ED8-806FD92E15B3/App.app/public/index.html']",
+              "name": "example"
+            }
+          ],
+          "docs": "The list of files in the directory.",
+          "complexTypes": [],
+          "type": "string[]"
+        }
+      ]
+    },
+    {
+      "name": "ListOptions",
+      "slug": "listoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "path",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "'public'",
+              "name": "example"
+            }
+          ],
+          "docs": "The path to list files from. If not specified, the root path will be used.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "ReadResult",
+      "slug": "readresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "data",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The content of the file.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ReadOptions",
+      "slug": "readoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "encoding",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "'base64'",
+              "name": "default"
+            },
+            {
+              "text": "'utf8'",
+              "name": "example"
+            }
+          ],
+          "docs": "The encoding to use when reading the file.",
+          "complexTypes": [
+            "Encoding"
+          ],
+          "type": "Encoding"
+        },
+        {
+          "name": "path",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "'public/index.html'",
+              "name": "example"
+            },
+            {
+              "text": "'capacitor.config.json'",
+              "name": "example"
+            }
+          ],
+          "docs": "The path to read the file from.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "Encoding",
+      "slug": "encoding",
+      "members": [
+        {
+          "name": "Base64",
+          "value": "'base64'",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Utf8",
+          "value": "'utf8'",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        }
+      ]
+    }
+  ],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

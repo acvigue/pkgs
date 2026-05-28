@@ -1,0 +1,1306 @@
+{
+  "api": {
+    "name": "SpeechSynthesisPlugin",
+    "slug": "speechsynthesisplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "activateAudioSession",
+        "signature": "(options: ActivateAudioSessionOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "ActivateAudioSessionOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "deprecated",
+            "text": "Use the `audioSessionCategory` option in `speak()` instead."
+          },
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Activate the audio session. This method is not mandatory.\nIt can be used to set the audio session category before speaking.\n\nOnly available on iOS.",
+        "complexTypes": [
+          "ActivateAudioSessionOptions"
+        ],
+        "slug": "activateaudiosession"
+      },
+      {
+        "name": "cancel",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Remove all utterances from the utterance queue.",
+        "complexTypes": [],
+        "slug": "cancel"
+      },
+      {
+        "name": "deactivateAudioSession",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "deprecated",
+            "text": "Audio session is now automatically managed."
+          },
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Deactivate the audio session.\n\nOnly available on iOS.",
+        "complexTypes": [],
+        "slug": "deactivateaudiosession"
+      },
+      {
+        "name": "getLanguages",
+        "signature": "() => Promise<GetLanguagesResult>",
+        "parameters": [],
+        "returns": "Promise<GetLanguagesResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Get the available languages for speech synthesis.",
+        "complexTypes": [
+          "GetLanguagesResult"
+        ],
+        "slug": "getlanguages"
+      },
+      {
+        "name": "getVoices",
+        "signature": "() => Promise<GetVoicesResult>",
+        "parameters": [],
+        "returns": "Promise<GetVoicesResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Get the available voices for speech synthesis.",
+        "complexTypes": [
+          "GetVoicesResult"
+        ],
+        "slug": "getvoices"
+      },
+      {
+        "name": "initialize",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Initialize the plugin before any other method is called.\n\nUse this method to warm up the speech synthesis engine.\nIf this method is not called, the plugin will be automatically\ninitialized on the first call to any other method.\n\nOnly available on Android and iOS.",
+        "complexTypes": [],
+        "slug": "initialize"
+      },
+      {
+        "name": "isAvailable",
+        "signature": "() => Promise<IsAvailableResult>",
+        "parameters": [],
+        "returns": "Promise<IsAvailableResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Check if speech synthesis is available on the current device.",
+        "complexTypes": [
+          "IsAvailableResult"
+        ],
+        "slug": "isavailable"
+      },
+      {
+        "name": "isSpeaking",
+        "signature": "() => Promise<IsSpeakingResult>",
+        "parameters": [],
+        "returns": "Promise<IsSpeakingResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Check if speech synthesis is currently speaking.",
+        "complexTypes": [
+          "IsSpeakingResult"
+        ],
+        "slug": "isspeaking"
+      },
+      {
+        "name": "isLanguageAvailable",
+        "signature": "(options: IsLanguageAvailableOption) => Promise<IsLanguageAvailableResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "IsLanguageAvailableOption"
+          }
+        ],
+        "returns": "Promise<IsLanguageAvailableResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Check if a language is available for speech synthesis.",
+        "complexTypes": [
+          "IsLanguageAvailableResult",
+          "IsLanguageAvailableOption"
+        ],
+        "slug": "islanguageavailable"
+      },
+      {
+        "name": "isVoiceAvailable",
+        "signature": "(options: IsVoiceAvailableOption) => Promise<IsVoiceAvailableResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "IsVoiceAvailableOption"
+          }
+        ],
+        "returns": "Promise<IsVoiceAvailableResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Check if a voice is available for speech synthesis.",
+        "complexTypes": [
+          "IsVoiceAvailableResult",
+          "IsVoiceAvailableOption"
+        ],
+        "slug": "isvoiceavailable"
+      },
+      {
+        "name": "pause",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.2.0"
+          }
+        ],
+        "docs": "Pause speech immediately.",
+        "complexTypes": [],
+        "slug": "pause"
+      },
+      {
+        "name": "resume",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.2.0"
+          }
+        ],
+        "docs": "Resume speech.",
+        "complexTypes": [],
+        "slug": "resume"
+      },
+      {
+        "name": "speak",
+        "signature": "(options: SpeakOptions) => Promise<SpeakResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SpeakOptions"
+          }
+        ],
+        "returns": "Promise<SpeakResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Add an utterance to the utterance queue to be spoken.\n\nThe `end` event will be emitted when the utterance has finished.",
+        "complexTypes": [
+          "SpeakResult",
+          "SpeakOptions"
+        ],
+        "slug": "speak"
+      },
+      {
+        "name": "synthesizeToFile",
+        "signature": "(options: SynthesizeToFileOptions) => Promise<SynthesizeToFileResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SpeakOptions"
+          }
+        ],
+        "returns": "Promise<SynthesizeToFileResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.1.0"
+          }
+        ],
+        "docs": "Add an utterance to the utterance queue to be synthesized to a file.\n\nThe `end` event will be emitted when the utterance has finished.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "SynthesizeToFileResult",
+          "SynthesizeToFileOptions"
+        ],
+        "slug": "synthesizetofile"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'boundary', listenerFunc: (event: BoundaryEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'boundary'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: BoundaryEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called hen the spoken utterance reaches a word boundary.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "BoundaryEvent"
+        ],
+        "slug": "addlistenerboundary-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'end', listenerFunc: (event: EndEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'end'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: EndEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when the spoken utterance has finished.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "EndEvent"
+        ],
+        "slug": "addlistenerend-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'error', listenerFunc: (event: ErrorEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'error'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: ErrorEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when an error occurs during speech synthesis.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "ErrorEvent"
+        ],
+        "slug": "addlistenererror-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'start', listenerFunc: (event: StartEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'start'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: StartEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when the spoken utterance has started.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "StartEvent"
+        ],
+        "slug": "addlistenerstart-"
+      },
+      {
+        "name": "removeAllListeners",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Remove all listeners for the plugin.",
+        "complexTypes": [],
+        "slug": "removealllisteners"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "ActivateAudioSessionOptions",
+      "slug": "activateaudiosessionoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "category",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The audio session category to set.",
+          "complexTypes": [
+            "AudioSessionCategory"
+          ],
+          "type": "AudioSessionCategory"
+        }
+      ]
+    },
+    {
+      "name": "GetLanguagesResult",
+      "slug": "getlanguagesresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "languages",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "[\"en-US\", \"de-DE\"]",
+              "name": "example"
+            }
+          ],
+          "docs": "The available languages as BC-47 language tags.",
+          "complexTypes": [],
+          "type": "string[]"
+        }
+      ]
+    },
+    {
+      "name": "GetVoicesResult",
+      "slug": "getvoicesresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "voices",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The available voices.",
+          "complexTypes": [
+            "Voice"
+          ],
+          "type": "Voice[]"
+        }
+      ]
+    },
+    {
+      "name": "Voice",
+      "slug": "voice",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "default",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not the voice is the default voice.\n\nOnly available on Web.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "gender",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "\"female\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The gender of the voice.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "'female' | 'male' | undefined"
+        },
+        {
+          "name": "id",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The identifier of the voice.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "isNetworkConnectionRequired",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not the voice is available via a local or remote service.",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "language",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "\"en-US\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The BC-47 language tag for the language of the voice.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The name of the voice.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "IsAvailableResult",
+      "slug": "isavailableresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isAvailable",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not speech synthesis is available on the current device.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsSpeakingResult",
+      "slug": "isspeakingresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isSpeaking",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not an utterance is currently being spoken.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsLanguageAvailableResult",
+      "slug": "islanguageavailableresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isAvailable",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether or not the language is available for speech synthesis.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsLanguageAvailableOption",
+      "slug": "islanguageavailableoption",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "language",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "'en-US'",
+              "name": "example"
+            }
+          ],
+          "docs": "The BC-47 language tag for the language to check.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "IsVoiceAvailableResult",
+      "slug": "isvoiceavailableresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isAvailable",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether or not the voice is available for speech synthesis.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsVoiceAvailableOption",
+      "slug": "isvoiceavailableoption",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "voiceId",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The identifier of the voice to check.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SpeakResult",
+      "slug": "speakresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "utteranceId",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The identifier of the utterance that is being spoken.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SpeakOptions",
+      "slug": "speakoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "audioSessionCategory",
+          "tags": [
+            {
+              "text": "8.0.0",
+              "name": "since"
+            },
+            {
+              "text": "AudioSessionCategory.SoloAmbient",
+              "name": "default"
+            },
+            {
+              "text": "AudioSessionCategory.Playback",
+              "name": "example"
+            }
+          ],
+          "docs": "The audio session category to use for speech synthesis.\nThe audio session will be automatically activated with this category when speech starts\nand deactivated when speech ends, restoring the previous audio session state.\n\nOnly available on iOS.",
+          "complexTypes": [
+            "AudioSessionCategory"
+          ],
+          "type": "AudioSessionCategory"
+        },
+        {
+          "name": "language",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "'en-US'",
+              "name": "example"
+            }
+          ],
+          "docs": "The BC-47 language tag for the language to use for speech synthesis.\n\nOn **iOS**, this option is only used when the `voiceId` option is not provided.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "pitch",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "1.0",
+              "name": "default"
+            },
+            {
+              "text": "1.5",
+              "name": "example"
+            }
+          ],
+          "docs": "The pitch that the utterance will be spoken at.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "queueStrategy",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "QueueStrategy.Add",
+              "name": "default"
+            },
+            {
+              "text": "QueueStrategy.Flush",
+              "name": "example"
+            }
+          ],
+          "docs": "The queue strategy to use for the utterance.",
+          "complexTypes": [
+            "QueueStrategy"
+          ],
+          "type": "QueueStrategy"
+        },
+        {
+          "name": "rate",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "1.0",
+              "name": "default"
+            },
+            {
+              "text": "1.2",
+              "name": "example"
+            }
+          ],
+          "docs": "The speed at which the utterance will be spoken at.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "text",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "'Hello, World!'",
+              "name": "example"
+            }
+          ],
+          "docs": "The text that will be synthesized when the utterance is spoken.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "voiceId",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The identifier of the voice to use for speech synthesis.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "volume",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "1.0",
+              "name": "default"
+            },
+            {
+              "text": "0.8",
+              "name": "example"
+            }
+          ],
+          "docs": "The volume that the utterance will be spoken at.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "SynthesizeToFileResult",
+      "slug": "synthesizetofileresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "path",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'/data/user/0/com.example.plugin/cache/1738315112070.wav'",
+              "name": "example"
+            }
+          ],
+          "docs": "The path to which the synthesized audio file will be saved.\nThe file is available as soon as the `end` event is emitted.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    },
+    {
+      "name": "BoundaryEvent",
+      "slug": "boundaryevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "endIndex",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "5",
+              "name": "example"
+            }
+          ],
+          "docs": "The index of the last character in the word.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "startIndex",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "0",
+              "name": "example"
+            }
+          ],
+          "docs": "The index of the first character in the word.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "utteranceId",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The identifier of the utterance that is being spoken.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "word",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The word that was spoken.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "EndEvent",
+      "slug": "endevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "utteranceId",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The identifier of the utterance that has finished.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ErrorEvent",
+      "slug": "errorevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "message",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The error message.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "utteranceId",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The identifier of the utterance that caused the error.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "StartEvent",
+      "slug": "startevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "utteranceId",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The identifier of the utterance that has started.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "AudioSessionCategory",
+      "slug": "audiosessioncategory",
+      "members": [
+        {
+          "name": "Ambient",
+          "value": "'AMBIENT'",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "https ://developer.apple.com/documentation/avfaudio/avaudiosession/category/1616560-ambient",
+              "name": "see"
+            }
+          ],
+          "docs": "The audio session category for ambient sound.\n\nAudio from other apps mixes with your audio. Screen locking and\nthe Silent switch silence your audio."
+        },
+        {
+          "name": "MultiRoute",
+          "value": "'MULTI_ROUTE'",
+          "tags": [
+            {
+              "text": "8.0.0",
+              "name": "since"
+            },
+            {
+              "text": "https ://developer.apple.com/documentation/avfaudio/avaudiosession/category/1616484-multiroute",
+              "name": "see"
+            }
+          ],
+          "docs": "The audio session category for routing distinct streams to different outputs."
+        },
+        {
+          "name": "PlayAndRecord",
+          "value": "'PLAY_AND_RECORD'",
+          "tags": [
+            {
+              "text": "8.0.0",
+              "name": "since"
+            },
+            {
+              "text": "https ://developer.apple.com/documentation/avfaudio/avaudiosession/category/1616568-playandrecord",
+              "name": "see"
+            }
+          ],
+          "docs": "The audio session category for recording or playback."
+        },
+        {
+          "name": "Playback",
+          "value": "'PLAYBACK'",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "https ://developer.apple.com/documentation/avfaudio/avaudiosession/category/1616509-playback",
+              "name": "see"
+            }
+          ],
+          "docs": "The audio session category for playback.\n\nApp audio continues with the Silent switch set to silent or when\nthe screen locks."
+        },
+        {
+          "name": "Record",
+          "value": "'RECORD'",
+          "tags": [
+            {
+              "text": "8.0.0",
+              "name": "since"
+            },
+            {
+              "text": "https ://developer.apple.com/documentation/avfaudio/avaudiosession/category/1616451-record",
+              "name": "see"
+            }
+          ],
+          "docs": "The audio session category for recording."
+        },
+        {
+          "name": "SoloAmbient",
+          "value": "'SOLO_AMBIENT'",
+          "tags": [
+            {
+              "text": "8.0.0",
+              "name": "since"
+            },
+            {
+              "text": "https ://developer.apple.com/documentation/avfaudio/avaudiosession/category/1616560-soloambient",
+              "name": "see"
+            }
+          ],
+          "docs": "The default audio session category.\n\nAudio from other apps is silenced. Screen locking and the Silent switch silence your audio."
+        }
+      ]
+    },
+    {
+      "name": "QueueStrategy",
+      "slug": "queuestrategy",
+      "members": [
+        {
+          "name": "Add",
+          "value": "0",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Add the utterance to the end of the queue."
+        },
+        {
+          "name": "Flush",
+          "value": "1",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Flush the queue and add the utterance to the beginning of the queue."
+        }
+      ]
+    }
+  ],
+  "typeAliases": [
+    {
+      "name": "SynthesizeToFileOptions",
+      "slug": "synthesizetofileoptions",
+      "docs": "",
+      "types": [
+        {
+          "text": "SpeakOptions",
+          "complexTypes": [
+            "SpeakOptions"
+          ]
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}

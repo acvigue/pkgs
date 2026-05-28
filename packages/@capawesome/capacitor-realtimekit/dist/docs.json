@@ -1,0 +1,120 @@
+{
+  "api": {
+    "name": "RealtimeKitPlugin",
+    "slug": "realtimekitplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "initialize",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.0"
+          }
+        ],
+        "docs": "Initialize the RealtimeKit plugin.\n\nThis method must be called before using any other methods in the plugin.",
+        "complexTypes": [],
+        "slug": "initialize"
+      },
+      {
+        "name": "startMeeting",
+        "signature": "(options: StartMeetingOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "StartMeetingOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.0"
+          }
+        ],
+        "docs": "Start a meeting using the built-in UI.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "StartMeetingOptions"
+        ],
+        "slug": "startmeeting"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "StartMeetingOptions",
+      "slug": "startmeetingoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "authToken",
+          "tags": [
+            {
+              "text": "0.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The authentication token for the participant.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "enableAudio",
+          "tags": [
+            {
+              "text": "0.0.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "false",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether to join the meeting with audio enabled.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "enableVideo",
+          "tags": [
+            {
+              "text": "0.0.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "false",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether to join the meeting with video enabled.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

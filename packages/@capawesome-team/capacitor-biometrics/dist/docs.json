@@ -1,0 +1,594 @@
+{
+  "api": {
+    "name": "BiometricsPlugin",
+    "slug": "biometricsplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "authenticate",
+        "signature": "(options?: AuthenticateOptions | undefined) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "AuthenticateOptions | undefined"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Authenticates the user locally using the device's biometric authentication.\n\nThis method will show a prompt to the user asking them to authenticate\nusing their biometrics (e.g., fingerprint, face recognition). If the user\nsuccessfully authenticates, the promise resolves. If the user cancels\nthe authentication or if an error occurs, the promise rejects.\n\nIt is recommended to check if biometrics is available and enrolled\nusing the `isAvailable()` and `isEnrolled()` methods before calling\nthis method.\n\nOn **iOS**, the first time the user is prompted to authenticate, they will\nbe asked for permission to use biometrics. If the user denies permission,\nthe promise will reject with an error.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "AuthenticateOptions"
+        ],
+        "slug": "authenticate"
+      },
+      {
+        "name": "cancelAuthentication",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Cancel the ongoing authentication session and dismisses the prompt.\n\nThis method is only available on Android (SDK 29+) and iOS.",
+        "complexTypes": [],
+        "slug": "cancelauthentication"
+      },
+      {
+        "name": "enroll",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Prompt the user to enroll their biometrics.\n\nThis method is only available on Android.",
+        "complexTypes": [],
+        "slug": "enroll"
+      },
+      {
+        "name": "getAuthenticationType",
+        "signature": "() => Promise<GetAuthenticationTypeResult>",
+        "parameters": [],
+        "returns": "Promise<GetAuthenticationTypeResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.2.0"
+          }
+        ],
+        "docs": "Check whether the user authenticated using a device credential\nor a biometric credential.\n\nOnly available on Android.",
+        "complexTypes": [
+          "GetAuthenticationTypeResult"
+        ],
+        "slug": "getauthenticationtype"
+      },
+      {
+        "name": "getBiometricStrengthLevel",
+        "signature": "() => Promise<GetBiometricStrengthLevelResult>",
+        "parameters": [],
+        "returns": "Promise<GetBiometricStrengthLevelResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          },
+          {
+            "name": "see",
+            "text": "https ://source.android.com/docs/security/features/biometric/measure#biometric-classes"
+          }
+        ],
+        "docs": "Returns the biometric strength level of the device.\n\nOnly available on Android.",
+        "complexTypes": [
+          "GetBiometricStrengthLevelResult"
+        ],
+        "slug": "getbiometricstrengthlevel"
+      },
+      {
+        "name": "getBiometricType",
+        "signature": "() => Promise<GetBiometricTypeResult>",
+        "parameters": [],
+        "returns": "Promise<GetBiometricTypeResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.5.1"
+          }
+        ],
+        "docs": "Returns the type of biometric authentication available on the device.\n\nIf multiple biometric types are available, returns the highest priority type\nbased on the following order: Face > Iris > Fingerprint.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GetBiometricTypeResult"
+        ],
+        "slug": "getbiometrictype"
+      },
+      {
+        "name": "hasDeviceCredential",
+        "signature": "() => Promise<HasDeviceCredentialResult>",
+        "parameters": [],
+        "returns": "Promise<HasDeviceCredentialResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Check whether or not the device's credential (e.g., PIN, password)\nhas been set up by the current user of the device.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "HasDeviceCredentialResult"
+        ],
+        "slug": "hasdevicecredential"
+      },
+      {
+        "name": "isAvailable",
+        "signature": "() => Promise<IsAvailableResult>",
+        "parameters": [],
+        "returns": "Promise<IsAvailableResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Check whether or not biometrics is available on the device.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "IsAvailableResult"
+        ],
+        "slug": "isavailable"
+      },
+      {
+        "name": "isEnrolled",
+        "signature": "() => Promise<IsEnrolledResult>",
+        "parameters": [],
+        "returns": "Promise<IsEnrolledResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Check whether or not biometrics is available on the device and\nhas been configured by the current user of the device.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "IsEnrolledResult"
+        ],
+        "slug": "isenrolled"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "AuthenticateOptions",
+      "slug": "authenticateoptions",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "allowDeviceCredential",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            }
+          ],
+          "docs": "Whether or not to allow the user to authenticate using their device's\ncredential (e.g., PIN, password) if biometric authentication is not\navailable or fails.\n\nYou can check if the device's credential is set up using the\n`hasDeviceCredential()` method.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "androidBiometricStrength",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "AndroidBiometricStrength.STRONG",
+              "name": "example"
+            },
+            {
+              "text": "AndroidBiometricStrength.WEAK",
+              "name": "default"
+            }
+          ],
+          "docs": "The Android biometric strength to use for authentication.\n\nYou can check the supported biometric strength level of the device using\nthe `getBiometricStrengthLevel()` method.\n\n**Note**: On Android API Level 28 and 29, this will always be set to\n`AndroidBiometricStrength.WEAK` regardless of the value passed in if\n`allowDeviceCredential` is set to `true`. This is a known limitation.\n\nOnly available on Android.",
+          "complexTypes": [
+            "BiometricStrength"
+          ],
+          "type": "BiometricStrength"
+        },
+        {
+          "name": "cancelButtonText",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"Cancel\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The negative button text of the authentication prompt.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "iosFallbackButtonText",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"Use Passcode\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The fallback button text of the authentication prompt.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "subtitle",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"Please authenticate using your biometrics\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The subtitle of the authentication prompt.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "title",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"Authentication required\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The title of the authentication prompt.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "GetAuthenticationTypeResult",
+      "slug": "getauthenticationtyperesult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.2.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "authenticationType",
+          "tags": [
+            {
+              "text": "0.2.0",
+              "name": "since"
+            },
+            {
+              "text": "AuthenticationType.DeviceCredential",
+              "name": "example"
+            }
+          ],
+          "docs": "The type of authentication used by the user.",
+          "complexTypes": [
+            "AuthenticationType"
+          ],
+          "type": "AuthenticationType"
+        }
+      ]
+    },
+    {
+      "name": "GetBiometricStrengthLevelResult",
+      "slug": "getbiometricstrengthlevelresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "strengthLevel",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "AndroidBiometricStrength.STRONG",
+              "name": "example"
+            }
+          ],
+          "docs": "The supported biometric strength level of the device.",
+          "complexTypes": [
+            "BiometricStrength"
+          ],
+          "type": "BiometricStrength"
+        }
+      ]
+    },
+    {
+      "name": "GetBiometricTypeResult",
+      "slug": "getbiometrictyperesult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.5.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "biometricType",
+          "tags": [
+            {
+              "text": "0.5.1",
+              "name": "since"
+            },
+            {
+              "text": "BiometricType.Fingerprint",
+              "name": "example"
+            }
+          ],
+          "docs": "The type of biometric authentication available on the device.",
+          "complexTypes": [
+            "BiometricType"
+          ],
+          "type": "BiometricType"
+        }
+      ]
+    },
+    {
+      "name": "HasDeviceCredentialResult",
+      "slug": "hasdevicecredentialresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "hasDeviceCredential",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not the device's credential (e.g., PIN, password) has been\nset up by the current user of the device.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsAvailableResult",
+      "slug": "isavailableresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isAvailable",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not biometric authentication is available on the device.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsEnrolledResult",
+      "slug": "isenrolledresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isEnrolled",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not biometrics is supported by the device and\nhas been configured by the current user of the device.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "BiometricStrength",
+      "slug": "biometricstrength",
+      "members": [
+        {
+          "name": "Strong",
+          "value": "'STRONG'",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Weak",
+          "value": "'WEAK'",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        }
+      ]
+    },
+    {
+      "name": "AuthenticationType",
+      "slug": "authenticationtype",
+      "members": [
+        {
+          "name": "Biometric",
+          "value": "'BIOMETRIC'",
+          "tags": [
+            {
+              "text": "0.2.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The user authenticated using a biometric credential."
+        },
+        {
+          "name": "DeviceCredential",
+          "value": "'DEVICE_CREDENTIAL'",
+          "tags": [
+            {
+              "text": "0.2.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The user authenticated using a device credential (e.g., PIN, password)."
+        },
+        {
+          "name": "Unknown",
+          "value": "'UNKNOWN'",
+          "tags": [
+            {
+              "text": "0.2.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The user authenticated via an unknown method.\n\nThis value may be returned on older Android versions\ndue to partial incompatibility with a newer API."
+        }
+      ]
+    },
+    {
+      "name": "BiometricType",
+      "slug": "biometrictype",
+      "members": [
+        {
+          "name": "Face",
+          "value": "'FACE'",
+          "tags": [
+            {
+              "text": "0.5.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Face authentication (Face ID on iOS, face recognition on Android)."
+        },
+        {
+          "name": "Fingerprint",
+          "value": "'FINGERPRINT'",
+          "tags": [
+            {
+              "text": "0.5.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Fingerprint authentication (Touch ID on iOS, fingerprint on Android)."
+        },
+        {
+          "name": "Iris",
+          "value": "'IRIS'",
+          "tags": [
+            {
+              "text": "0.5.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Iris authentication.\n\nOnly available on Android."
+        },
+        {
+          "name": "None",
+          "value": "'NONE'",
+          "tags": [
+            {
+              "text": "0.5.1",
+              "name": "since"
+            }
+          ],
+          "docs": "No biometric authentication available on the device."
+        }
+      ]
+    }
+  ],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

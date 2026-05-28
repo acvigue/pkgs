@@ -1,0 +1,999 @@
+{
+  "api": {
+    "name": "MediaSessionPlugin",
+    "slug": "mediasessionplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "registerActionHandler",
+        "signature": "(options: RegisterActionHandlerOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "RegisterActionHandlerOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Register a handler for a media session action.\n\nIf the action handler is registered, the media session will respond to the action\nby calling the `action` event listener. If the action handler is not registered,\nthe media session will not respond to the action.\n\nMake sure to unregister the action handler when it is no longer needed.",
+        "complexTypes": [
+          "RegisterActionHandlerOptions"
+        ],
+        "slug": "registeractionhandler"
+      },
+      {
+        "name": "setCameraActive",
+        "signature": "(options: SetCameraActiveOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetCameraActiveOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Set the camera active state.\n\nOnly available on Web.",
+        "complexTypes": [
+          "SetCameraActiveOptions"
+        ],
+        "slug": "setcameraactive"
+      },
+      {
+        "name": "setMetadata",
+        "signature": "(options: SetMetadataOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetMetadataOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Set the metadata for the media session.",
+        "complexTypes": [
+          "SetMetadataOptions"
+        ],
+        "slug": "setmetadata"
+      },
+      {
+        "name": "setMicrophoneActive",
+        "signature": "(options: SetMicrophoneActive) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetMicrophoneActive"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Set the microphone active state.\n\nOnly available on Web.",
+        "complexTypes": [
+          "SetMicrophoneActive"
+        ],
+        "slug": "setmicrophoneactive"
+      },
+      {
+        "name": "setPlaybackState",
+        "signature": "(options: SetPlaybackStateOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetPlaybackStateOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Set the playback state.",
+        "complexTypes": [
+          "SetPlaybackStateOptions"
+        ],
+        "slug": "setplaybackstate"
+      },
+      {
+        "name": "setPositionState",
+        "signature": "(options: SetPositionStateOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetPositionStateOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Set the position state.",
+        "complexTypes": [
+          "SetPositionStateOptions"
+        ],
+        "slug": "setpositionstate"
+      },
+      {
+        "name": "setSeekOffset",
+        "signature": "(options: SetSeekOffsetOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetSeekOffsetOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "8.3.0"
+          }
+        ],
+        "docs": "Set the seek offset for the `SeekForward` and `SeekBackward` actions.\n\nThe offset controls both the value emitted in the `action` event's\n`seekOffset` property and the offset displayed by the OS (e.g., the\nnumber badge on the iOS lock-screen skip button).\n\nCan be called at any time; the new offset is applied immediately.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "SetSeekOffsetOptions"
+        ],
+        "slug": "setseekoffset"
+      },
+      {
+        "name": "unregisterActionHandler",
+        "signature": "(options: UnregisterActionHandlerOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "UnregisterActionHandlerOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Unregister a handler for a media session action.\n\nIf the action handler is unregistered, the media session will no longer respond to the action\nand the `action` event listener will no longer be called for the specific action.",
+        "complexTypes": [
+          "UnregisterActionHandlerOptions"
+        ],
+        "slug": "unregisteractionhandler"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'action', listenerFunc: (event: ActionEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'action'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: ActionEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "ActionEvent"
+        ],
+        "slug": "addlisteneraction-"
+      },
+      {
+        "name": "removeAllListeners",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Remove all listeners for this plugin.",
+        "complexTypes": [],
+        "slug": "removealllisteners"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "RegisterActionHandlerOptions",
+      "slug": "registeractionhandleroptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "action",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "MediaSessionAction.Play",
+              "name": "example"
+            }
+          ],
+          "docs": "The action to handle.",
+          "complexTypes": [
+            "MediaSessionAction"
+          ],
+          "type": "MediaSessionAction"
+        }
+      ]
+    },
+    {
+      "name": "SetCameraActiveOptions",
+      "slug": "setcameraactiveoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "active",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not the camera is active.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "SetMetadataOptions",
+      "slug": "setmetadataoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "album",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "artist",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "artwork",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on iOS and Web.",
+          "complexTypes": [
+            "MediaMetadataArtwork"
+          ],
+          "type": "MediaMetadataArtwork[]"
+        },
+        {
+          "name": "title",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "MediaMetadataArtwork",
+      "slug": "mediametadataartwork",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "sizes",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"96x96\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The size of the artwork.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "src",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"https://dummyimage.com/96x96\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The URL from which the user agent fetches the image's data.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"image/png\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The MIME type hint for the user agent.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "SetMicrophoneActive",
+      "slug": "setmicrophoneactive",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "active",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not the microphone is active.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "SetPlaybackStateOptions",
+      "slug": "setplaybackstateoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "playbackState",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "MediaSessionPlaybackState.Playing",
+              "name": "example"
+            }
+          ],
+          "docs": "The playback state to set.",
+          "complexTypes": [
+            "MediaSessionPlaybackState"
+          ],
+          "type": "MediaSessionPlaybackState"
+        }
+      ]
+    },
+    {
+      "name": "SetPositionStateOptions",
+      "slug": "setpositionstateoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "duration",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "120",
+              "name": "example"
+            }
+          ],
+          "docs": "The duration of the media in seconds.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "playbackRate",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "1.0",
+              "name": "example"
+            }
+          ],
+          "docs": "The playback rate of the media.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "position",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "30",
+              "name": "example"
+            }
+          ],
+          "docs": "The current position of the media in seconds.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "SetSeekOffsetOptions",
+      "slug": "setseekoffsetoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "8.3.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "seekBackwardOffset",
+          "tags": [
+            {
+              "text": "8.3.0",
+              "name": "since"
+            },
+            {
+              "text": "10",
+              "name": "default"
+            },
+            {
+              "text": "15",
+              "name": "example"
+            }
+          ],
+          "docs": "The offset in seconds for the `SeekBackward` action.\n\nMust be greater than `0`. If not provided, the current value is kept.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "seekForwardOffset",
+          "tags": [
+            {
+              "text": "8.3.0",
+              "name": "since"
+            },
+            {
+              "text": "10",
+              "name": "default"
+            },
+            {
+              "text": "30",
+              "name": "example"
+            }
+          ],
+          "docs": "The offset in seconds for the `SeekForward` action.\n\nMust be greater than `0`. If not provided, the current value is kept.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "UnregisterActionHandlerOptions",
+      "slug": "unregisteractionhandleroptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "action",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "MediaSessionAction.Play",
+              "name": "example"
+            }
+          ],
+          "docs": "The action to unregister.",
+          "complexTypes": [
+            "MediaSessionAction"
+          ],
+          "type": "MediaSessionAction"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    },
+    {
+      "name": "ActionEvent",
+      "slug": "actionevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "action",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "MediaSessionAction.Play",
+              "name": "example"
+            }
+          ],
+          "docs": "The action that was handled.",
+          "complexTypes": [
+            "MediaSessionAction"
+          ],
+          "type": "MediaSessionAction"
+        },
+        {
+          "name": "fastSeek",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether or not the action was a fast seek.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "seekOffset",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "30",
+              "name": "example"
+            }
+          ],
+          "docs": "The offset in seconds to seek to.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "seekTime",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "30",
+              "name": "example"
+            }
+          ],
+          "docs": "The time in seconds to seek to.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "MediaSessionAction",
+      "slug": "mediasessionaction",
+      "members": [
+        {
+          "name": "Play",
+          "value": "'PLAY'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Pause",
+          "value": "'PAUSE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "SeekBackward",
+          "value": "'SEEK_BACKWARD'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "SeekForward",
+          "value": "'SEEK_FORWARD'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "PreviousTrack",
+          "value": "'PREVIOUS_TRACK'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "NextTrack",
+          "value": "'NEXT_TRACK'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "SkipAd",
+          "value": "'SKIP_AD'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on Web."
+        },
+        {
+          "name": "Stop",
+          "value": "'STOP'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "SeekTo",
+          "value": "'SEEK_TO'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "ToggleMicrophone",
+          "value": "'TOGGLE_MICROPHONE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on Web."
+        },
+        {
+          "name": "ToggleCamera",
+          "value": "'TOGGLE_CAMERA'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on Web."
+        },
+        {
+          "name": "ToggleScreenShare",
+          "value": "'TOGGLE_SCREEN_SHARE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on Web."
+        },
+        {
+          "name": "HangUp",
+          "value": "'HANG_UP'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on Web."
+        },
+        {
+          "name": "PreviousSlide",
+          "value": "'PREVIOUS_SLIDE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on Web."
+        },
+        {
+          "name": "NextSlide",
+          "value": "'NEXT_SLIDE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on Web."
+        },
+        {
+          "name": "EnterPictureInPicture",
+          "value": "'ENTER_PICTURE_IN_PICTURE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on Web."
+        },
+        {
+          "name": "VoiceActivity",
+          "value": "'VOICE_ACTIVITY'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Only available on Web."
+        }
+      ]
+    },
+    {
+      "name": "MediaSessionPlaybackState",
+      "slug": "mediasessionplaybackstate",
+      "members": [
+        {
+          "name": "None",
+          "value": "'NONE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Paused",
+          "value": "'PAUSED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Playing",
+          "value": "'PLAYING'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        }
+      ]
+    }
+  ],
+  "typeAliases": [],
+  "pluginConfigs": [
+    {
+      "name": "MediaSession",
+      "slug": "mediasession",
+      "properties": [
+        {
+          "name": "smallIcon",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"ic_media_play\"",
+              "name": "default"
+            },
+            {
+              "text": "\"ic_notification\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The name of the drawable resource to use as the small icon in the media notification.\n\nThe resource name should not include the `R.drawable.` prefix or file extension.\nFor example, if you have `res/drawable/ic_notification.png`, set this to `\"ic_notification\"`.\n\nIf the resource is not found, the default Android media play icon will be used.\n\n**Attention:** The icon should be white pixels on a transparent background. Otherwise,\na white square or circle may be displayed instead of the icon.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ],
+      "docs": ""
+    }
+  ]
+}

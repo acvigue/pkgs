@@ -1,0 +1,610 @@
+{
+  "api": {
+    "name": "AudioPlayerPlugin",
+    "slug": "audioplayerplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "getCurrentPosition",
+        "signature": "() => Promise<GetCurrentPositionResult>",
+        "parameters": [],
+        "returns": "Promise<GetCurrentPositionResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Get the current position of the audio playback in milliseconds.",
+        "complexTypes": [
+          "GetCurrentPositionResult"
+        ],
+        "slug": "getcurrentposition"
+      },
+      {
+        "name": "getDuration",
+        "signature": "() => Promise<GetDurationResult>",
+        "parameters": [],
+        "returns": "Promise<GetDurationResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Get the duration of the audio playback in milliseconds.",
+        "complexTypes": [
+          "GetDurationResult"
+        ],
+        "slug": "getduration"
+      },
+      {
+        "name": "isPlaying",
+        "signature": "() => Promise<IsPlayingResult>",
+        "parameters": [],
+        "returns": "Promise<IsPlayingResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Check whether the audio is currently playing.",
+        "complexTypes": [
+          "IsPlayingResult"
+        ],
+        "slug": "isplaying"
+      },
+      {
+        "name": "pause",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Pause the audio playback.",
+        "complexTypes": [],
+        "slug": "pause"
+      },
+      {
+        "name": "play",
+        "signature": "(options: PlayOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PlayOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Play the audio playback.",
+        "complexTypes": [
+          "PlayOptions"
+        ],
+        "slug": "play"
+      },
+      {
+        "name": "resume",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Resume the audio playback.",
+        "complexTypes": [],
+        "slug": "resume"
+      },
+      {
+        "name": "seekTo",
+        "signature": "(options: SeekToOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SeekToOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Seek to a specific position in the audio playback.",
+        "complexTypes": [
+          "SeekToOptions"
+        ],
+        "slug": "seekto"
+      },
+      {
+        "name": "setRate",
+        "signature": "(options: SetRateOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetRateOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "8.2.0"
+          }
+        ],
+        "docs": "Set the playback rate for the audio playback.\n\nThis only affects the current playback session and is not persisted.\n\nOnly available on Android (SDK 23+), iOS and Web.",
+        "complexTypes": [
+          "SetRateOptions"
+        ],
+        "slug": "setrate"
+      },
+      {
+        "name": "setVolume",
+        "signature": "(options: SetVolumeOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetVolumeOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Set the volume level for the audio playback.\n\nThis only affects the current playback session and is not persisted.",
+        "complexTypes": [
+          "SetVolumeOptions"
+        ],
+        "slug": "setvolume"
+      },
+      {
+        "name": "stop",
+        "signature": "(options?: StopOptions | undefined) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "StopOptions | undefined"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Stop the audio playback.",
+        "complexTypes": [
+          "StopOptions"
+        ],
+        "slug": "stop"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'stop', listenerFunc: () => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'stop'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "() => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.2.2"
+          }
+        ],
+        "docs": "Called when the audio has stopped playing.",
+        "complexTypes": [
+          "PluginListenerHandle"
+        ],
+        "slug": "addlistenerstop-"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "GetCurrentPositionResult",
+      "slug": "getcurrentpositionresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "position",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "5000",
+              "name": "example"
+            }
+          ],
+          "docs": "The current position of the audio playback in milliseconds.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "GetDurationResult",
+      "slug": "getdurationresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "duration",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "60000",
+              "name": "example"
+            }
+          ],
+          "docs": "The duration of the audio playback in milliseconds.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "IsPlayingResult",
+      "slug": "isplayingresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isPlaying",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether the audio is currently playing.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "PlayOptions",
+      "slug": "playoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "blob",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The audio file to play.\n\nIf both `blob` and `src` are provided, `blob` takes priority.\n\nOnly available on Web.",
+          "complexTypes": [
+            "Blob"
+          ],
+          "type": "Blob"
+        },
+        {
+          "name": "loop",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether to loop the audio playback.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "position",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "5000",
+              "name": "example"
+            }
+          ],
+          "docs": "The position to start playback from (in milliseconds).",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "rate",
+          "tags": [
+            {
+              "text": "8.2.0",
+              "name": "since"
+            },
+            {
+              "text": "1.0",
+              "name": "default"
+            },
+            {
+              "text": "1.5",
+              "name": "example"
+            }
+          ],
+          "docs": "The playback rate to use.\n\nValues between 0.5 and 2.0 are recommended. Other values may not be supported on all devices.\n\nOnly available on Android (SDK 23+), iOS and Web.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "src",
+          "tags": [
+            {
+              "text": "0.1.2",
+              "name": "since"
+            },
+            {
+              "text": "\"public/sound.mp3\"",
+              "name": "example"
+            },
+            {
+              "text": "\"/public/sound.mp3\"",
+              "name": "example"
+            },
+            {
+              "text": "\"https://example.com/sound.mp3\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The path to the web asset file to play.\n\nIf both `blob` and `src` are provided, `blob` takes priority.\nIf both `uri` and `src` are provided, `uri` takes priority.\n\nBoth web assets and remote URLs are supported on all platforms.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "uri",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"file:///storage/emulated/0/Download/sound.mp3\"",
+              "name": "example"
+            },
+            {
+              "text": "\"content://com.android.providers.downloads.documents/document/123\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The URI or path of the audio file to play.\n\nIf both `uri` and `src` are provided, `uri` takes priority.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "volume",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "100",
+              "name": "default"
+            },
+            {
+              "text": "75",
+              "name": "example"
+            }
+          ],
+          "docs": "The volume level to set (0-100).",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "SeekToOptions",
+      "slug": "seektooptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "position",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "10000",
+              "name": "example"
+            }
+          ],
+          "docs": "The position to seek to (in milliseconds).",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "SetRateOptions",
+      "slug": "setrateoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "8.2.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "rate",
+          "tags": [
+            {
+              "text": "8.2.0",
+              "name": "since"
+            },
+            {
+              "text": "1.5",
+              "name": "example"
+            }
+          ],
+          "docs": "The playback rate to set.\n\nValues between 0.5 and 2.0 are recommended. Other values may not be supported on all devices.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "SetVolumeOptions",
+      "slug": "setvolumeoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "volume",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "75",
+              "name": "example"
+            }
+          ],
+          "docs": "The volume level to set (0-100).",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "StopOptions",
+      "slug": "stopoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "8.3.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "deactivateAudioSession",
+          "tags": [
+            {
+              "text": "8.3.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "false",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether to deactivate the audio session when stopping playback.\n\nSet to `false` if you intend to call `play()` again shortly after stopping,\nto avoid `CoreMediaErrorDomain -16042` errors on iOS or audio focus issues on Android.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

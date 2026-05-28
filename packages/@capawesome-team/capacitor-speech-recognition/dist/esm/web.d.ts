@@ -1,0 +1,36 @@
+import { WebPlugin } from '@capacitor/core';
+import type { DownloadOnDeviceLanguageCallback, DownloadOnDeviceLanguageOptions, GetLanguagesResult, GetOnDeviceLanguagesResult, IsAvailableResult, IsListeningResult, PermissionStatus, SpeechRecognitionPlugin, StartListeningOptions } from './definitions';
+export declare class SpeechRecognitionWeb extends WebPlugin implements SpeechRecognitionPlugin {
+    private static readonly eventEnd;
+    private static readonly eventError;
+    private static readonly eventPartialResult;
+    private static readonly eventResult;
+    private static readonly eventSpeechStart;
+    private static readonly eventSpeechEnd;
+    private static readonly eventStart;
+    private readonly _isAvailable;
+    private readonly endEventListener;
+    private readonly errorEventListener;
+    private readonly resultEventListener;
+    private readonly speechStartListener;
+    private readonly speechEndListener;
+    private recognizer;
+    getLanguages(): Promise<GetLanguagesResult>;
+    getOnDeviceLanguages(): Promise<GetOnDeviceLanguagesResult>;
+    downloadOnDeviceLanguage(_options: DownloadOnDeviceLanguageOptions, _callback: DownloadOnDeviceLanguageCallback): Promise<string>;
+    isAvailable(): Promise<IsAvailableResult>;
+    isListening(): Promise<IsListeningResult>;
+    startListening(options: StartListeningOptions): Promise<void>;
+    stopListening(): Promise<void>;
+    checkPermissions(): Promise<PermissionStatus>;
+    requestPermissions(): Promise<PermissionStatus>;
+    private createUnimplementedException;
+    private createUnavailableException;
+    private notifyEndListeners;
+    private notifyErrorListeners;
+    private notifyPartialResultsListeners;
+    private notifyResultsListeners;
+    private notifySpeechStartListeners;
+    private notifySpeechEndListeners;
+    private notifyStartListeners;
+}

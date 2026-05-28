@@ -1,0 +1,38 @@
+import { WebPlugin } from '@capacitor/core';
+import type { AudioPlayerPlugin, GetCurrentPositionResult, GetDurationResult, IsPlayingResult, PlayOptions, SeekToOptions, SetRateOptions, SetVolumeOptions, StopOptions } from './definitions';
+export declare class AudioPlayerWeb extends WebPlugin implements AudioPlayerPlugin {
+    private static readonly eventStop;
+    private ctx;
+    private gain;
+    private source;
+    private buffer;
+    private startedAtSec;
+    private offsetSec;
+    private playing;
+    private looping;
+    private playbackRate;
+    private volumeLinear;
+    private playToken;
+    getCurrentPosition(): Promise<GetCurrentPositionResult>;
+    getDuration(): Promise<GetDurationResult>;
+    isPlaying(): Promise<IsPlayingResult>;
+    pause(): Promise<void>;
+    play({ blob, loop, position, rate, src, volume, }: PlayOptions): Promise<void>;
+    resume(): Promise<void>;
+    seekTo(options: SeekToOptions): Promise<void>;
+    setRate({ rate }: SetRateOptions): Promise<void>;
+    setVolume({ volume }: SetVolumeOptions): Promise<void>;
+    stop(_options?: StopOptions): Promise<void>;
+    private ensureAudioGraph;
+    private decodeInput;
+    private startFromOffset;
+    private safeStopSource;
+    private setGain;
+    private positionSec;
+    private getDurationMsInternal;
+    private clamp;
+    private clampSec;
+    private clampMs;
+    private normalizeSrc;
+    private notifyStopListeners;
+}

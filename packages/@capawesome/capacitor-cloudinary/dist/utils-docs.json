@@ -1,0 +1,447 @@
+{
+  "api": {
+    "name": "ICloudinaryUtils",
+    "slug": "icloudinaryutils",
+    "docs": "",
+    "tags": [
+      {
+        "text": "0.1.1",
+        "name": "since"
+      }
+    ],
+    "methods": [
+      {
+        "name": "uploadResourceAsBlob",
+        "signature": "(options: UploadResourceAsBlobOptions) => Promise<UploadResourceResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "UploadResourceAsBlobOptions"
+          }
+        ],
+        "returns": "Promise<UploadResourceResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.1"
+          }
+        ],
+        "docs": "Upload a file to Cloudinary as a blob.",
+        "complexTypes": [
+          "UploadResourceResult",
+          "UploadResourceAsBlobOptions"
+        ],
+        "slug": "uploadresourceasblob"
+      },
+      {
+        "name": "downloadResourceAsBlob",
+        "signature": "(options: DownloadResourceAsBlobOptions) => Promise<DownloadResourceAsBlobResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "DownloadResourceOptions"
+          }
+        ],
+        "returns": "Promise<DownloadResourceAsBlobResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.1"
+          }
+        ],
+        "docs": "Download a file from Cloudinary as a blob.",
+        "complexTypes": [
+          "DownloadResourceAsBlobResult",
+          "DownloadResourceAsBlobOptions"
+        ],
+        "slug": "downloadresourceasblob"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "UploadResourceResult",
+      "slug": "uploadresourceresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "assetId",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The unique asset identifier of the uploaded resource.\n\nOnly available on Android and Web.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "bytes",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The number of bytes of the uploaded resource.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "createdAt",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'2022-12-02T11:03:17Z'",
+              "name": "example"
+            }
+          ],
+          "docs": "The timestamp at which the resource was uploaded.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "duration",
+          "tags": [
+            {
+              "text": "0.1.5",
+              "name": "since"
+            },
+            {
+              "text": "13.4134",
+              "name": "example"
+            }
+          ],
+          "docs": "The duration of the uploaded resource in seconds.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "format",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'mp4'",
+              "name": "example"
+            }
+          ],
+          "docs": "The format of the uploaded resource.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "height",
+          "tags": [
+            {
+              "text": "0.1.4",
+              "name": "since"
+            },
+            {
+              "text": "1080",
+              "name": "example"
+            }
+          ],
+          "docs": "The height of the uploaded resource.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "originalFilename",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "'my_video'",
+              "name": "example"
+            }
+          ],
+          "docs": "The original filename of the uploaded resource.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "resourceType",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The resource type of the uploaded resource.",
+          "complexTypes": [
+            "ResourceType"
+          ],
+          "type": "ResourceType"
+        },
+        {
+          "name": "publicId",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The unique public identifier of the uploaded resource.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The url of the uploaded resource.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "secureUrl",
+          "tags": [
+            {
+              "text": "5.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The secure url of the uploaded resource.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "width",
+          "tags": [
+            {
+              "text": "0.1.4",
+              "name": "since"
+            },
+            {
+              "text": "1920",
+              "name": "example"
+            }
+          ],
+          "docs": "The width of the uploaded resource.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "UploadResourceAsBlobOptions",
+      "slug": "uploadresourceasbloboptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "cloudName",
+          "tags": [
+            {
+              "text": "0.1.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The cloud name of your app which you can find in the Cloudinary Management Console.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "resourceType",
+          "tags": [
+            {
+              "text": "0.1.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The resource type to upload.",
+          "complexTypes": [
+            "ResourceType"
+          ],
+          "type": "ResourceType"
+        },
+        {
+          "name": "blob",
+          "tags": [
+            {
+              "text": "0.1.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The file to upload.",
+          "complexTypes": [
+            "Blob"
+          ],
+          "type": "Blob"
+        },
+        {
+          "name": "uploadPreset",
+          "tags": [
+            {
+              "text": "0.1.1",
+              "name": "since"
+            },
+            {
+              "text": "https ://cloudinary.com/documentation/upload_presets",
+              "name": "see"
+            }
+          ],
+          "docs": "The selected upload preset.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "publicId",
+          "tags": [
+            {
+              "text": "0.1.1",
+              "name": "since"
+            },
+            {
+              "text": "https ://cloudinary.com/documentation/upload_images#public_id",
+              "name": "see"
+            }
+          ],
+          "docs": "Assign a unique public identifier to the resource.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "DownloadResourceAsBlobResult",
+      "slug": "downloadresourceasblobresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "blob",
+          "tags": [
+            {
+              "text": "0.1.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The downloaded resource as a blob.",
+          "complexTypes": [
+            "Blob"
+          ],
+          "type": "Blob"
+        }
+      ]
+    },
+    {
+      "name": "DownloadResourceOptions",
+      "slug": "downloadresourceoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.3",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "url",
+          "tags": [
+            {
+              "text": "0.0.3",
+              "name": "since"
+            }
+          ],
+          "docs": "The url of the resource to download.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "ResourceType",
+      "slug": "resourcetype",
+      "members": [
+        {
+          "name": "Image",
+          "value": "'image'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Video",
+          "value": "'video'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Raw",
+          "value": "'raw'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        }
+      ]
+    }
+  ],
+  "typeAliases": [
+    {
+      "name": "DownloadResourceAsBlobOptions",
+      "slug": "downloadresourceasbloboptions",
+      "docs": "",
+      "types": [
+        {
+          "text": "DownloadResourceOptions",
+          "complexTypes": [
+            "DownloadResourceOptions"
+          ]
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}

@@ -1,0 +1,260 @@
+{
+  "api": {
+    "name": "SecurePreferencesPlugin",
+    "slug": "securepreferencesplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "clear",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Clear all stored keys and values.",
+        "complexTypes": [],
+        "slug": "clear"
+      },
+      {
+        "name": "get",
+        "signature": "(options: GetOptions) => Promise<GetResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GetOptions"
+          }
+        ],
+        "returns": "Promise<GetResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Get the value associated with a key.",
+        "complexTypes": [
+          "GetResult",
+          "GetOptions"
+        ],
+        "slug": "get"
+      },
+      {
+        "name": "keys",
+        "signature": "() => Promise<KeysResult>",
+        "parameters": [],
+        "returns": "Promise<KeysResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Get a list of all stored keys.",
+        "complexTypes": [
+          "KeysResult"
+        ],
+        "slug": "keys"
+      },
+      {
+        "name": "remove",
+        "signature": "(options: RemoveOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "RemoveOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Remove a value given its key.",
+        "complexTypes": [
+          "RemoveOptions"
+        ],
+        "slug": "remove"
+      },
+      {
+        "name": "set",
+        "signature": "(options: SetOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Set a value given its key.\n\nOn **Web**, the value is stored unencrypted in `localStorage`.\nThis is for development purposes only and should not be used in production.",
+        "complexTypes": [
+          "SetOptions"
+        ],
+        "slug": "set"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "GetResult",
+      "slug": "getresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "value",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The retrieved value.",
+          "complexTypes": [],
+          "type": "string | null"
+        }
+      ]
+    },
+    {
+      "name": "GetOptions",
+      "slug": "getoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "key",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The key associated with the stored value.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "KeysResult",
+      "slug": "keysresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "keys",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The available stored keys.",
+          "complexTypes": [],
+          "type": "string[]"
+        }
+      ]
+    },
+    {
+      "name": "RemoveOptions",
+      "slug": "removeoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "key",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The key to remove.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SetOptions",
+      "slug": "setoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "key",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The key associated with the stored value.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The value to store.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

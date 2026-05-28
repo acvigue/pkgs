@@ -1,0 +1,1302 @@
+{
+  "api": {
+    "name": "GrafanaFaroPlugin",
+    "slug": "grafanafaroplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "getSession",
+        "signature": "() => Promise<GetSessionResult>",
+        "parameters": [],
+        "returns": "Promise<GetSessionResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Get the current session.",
+        "complexTypes": [
+          "GetSessionResult"
+        ],
+        "slug": "getsession"
+      },
+      {
+        "name": "getView",
+        "signature": "() => Promise<GetViewResult>",
+        "parameters": [],
+        "returns": "Promise<GetViewResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Get the current view.",
+        "complexTypes": [
+          "GetViewResult"
+        ],
+        "slug": "getview"
+      },
+      {
+        "name": "initialize",
+        "signature": "(options: InitializeOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "InitializeOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Initialize the Faro SDK.\n\n**Attention**: This method must be called before any other method.",
+        "complexTypes": [
+          "InitializeOptions"
+        ],
+        "slug": "initialize"
+      },
+      {
+        "name": "pause",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Pause sending telemetry. New signals are still buffered locally.",
+        "complexTypes": [],
+        "slug": "pause"
+      },
+      {
+        "name": "pushError",
+        "signature": "(options: PushErrorOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PushErrorOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Push an error/exception.",
+        "complexTypes": [
+          "PushErrorOptions"
+        ],
+        "slug": "pusherror"
+      },
+      {
+        "name": "pushEvent",
+        "signature": "(options: PushEventOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PushEventOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Push a custom event.",
+        "complexTypes": [
+          "PushEventOptions"
+        ],
+        "slug": "pushevent"
+      },
+      {
+        "name": "pushLog",
+        "signature": "(options: PushLogOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PushLogOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Push a log message.",
+        "complexTypes": [
+          "PushLogOptions"
+        ],
+        "slug": "pushlog"
+      },
+      {
+        "name": "pushMeasurement",
+        "signature": "(options: PushMeasurementOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PushMeasurementOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Push a measurement (numeric metric).",
+        "complexTypes": [
+          "PushMeasurementOptions"
+        ],
+        "slug": "pushmeasurement"
+      },
+      {
+        "name": "resetSession",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Clear the current session and start a new one.",
+        "complexTypes": [],
+        "slug": "resetsession"
+      },
+      {
+        "name": "resetUser",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Clear the current user.",
+        "complexTypes": [],
+        "slug": "resetuser"
+      },
+      {
+        "name": "setSession",
+        "signature": "(options: SetSessionOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetSessionOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Set the current session.",
+        "complexTypes": [
+          "SetSessionOptions"
+        ],
+        "slug": "setsession"
+      },
+      {
+        "name": "setUser",
+        "signature": "(options: SetUserOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "UserMetadata"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Set the current user.",
+        "complexTypes": [
+          "SetUserOptions"
+        ],
+        "slug": "setuser"
+      },
+      {
+        "name": "setView",
+        "signature": "(options: SetViewOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "ViewMetadata"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Set the current view (e.g. screen / route name).",
+        "complexTypes": [
+          "SetViewOptions"
+        ],
+        "slug": "setview"
+      },
+      {
+        "name": "unpause",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Resume sending telemetry.",
+        "complexTypes": [],
+        "slug": "unpause"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "GetSessionResult",
+      "slug": "getsessionresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "attributes",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The current session attributes.",
+          "complexTypes": [],
+          "type": "{ [key: string]: string; } | undefined"
+        },
+        {
+          "name": "id",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The current session ID.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "GetViewResult",
+      "slug": "getviewresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "name",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The current view name.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "InitializeOptions",
+      "slug": "initializeoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "apiKey",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "API key sent as the `x-api-key` header to the collector.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "app",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Application metadata attached to every signal.",
+          "complexTypes": [
+            "AppMetadata"
+          ],
+          "type": "AppMetadata"
+        },
+        {
+          "name": "ignoreErrors",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Error message patterns to ignore.",
+          "complexTypes": [],
+          "type": "string[] | undefined"
+        },
+        {
+          "name": "ignoreUrls",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "URL patterns to ignore when instrumenting network calls.",
+          "complexTypes": [],
+          "type": "string[] | undefined"
+        },
+        {
+          "name": "instrumentations",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Toggles for built-in automatic instrumentations.",
+          "complexTypes": [
+            "InstrumentationsOptions"
+          ],
+          "type": "InstrumentationsOptions"
+        },
+        {
+          "name": "paused",
+          "tags": [
+            {
+              "text": "false",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Start in a paused state. Telemetry must be resumed via `unpause()`.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "sessionAttributes",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Initial session attributes.",
+          "complexTypes": [],
+          "type": "{ [key: string]: string; } | undefined"
+        },
+        {
+          "name": "sessionSamplingRate",
+          "tags": [
+            {
+              "text": "1",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Session sampling rate in `[0, 1]`. `1` = all sessions, `0` = none.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "url",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'https://faro-collector-prod.grafana.net/collect/<token>'",
+              "name": "example"
+            }
+          ],
+          "docs": "The Faro collector endpoint URL.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "user",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Initial user metadata.",
+          "complexTypes": [
+            "UserMetadata"
+          ],
+          "type": "UserMetadata"
+        },
+        {
+          "name": "view",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Initial view metadata.",
+          "complexTypes": [
+            "ViewMetadata"
+          ],
+          "type": "ViewMetadata"
+        }
+      ]
+    },
+    {
+      "name": "AppMetadata",
+      "slug": "appmetadata",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "environment",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The environment of the application (e.g. `production`, `staging`).",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "name",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The name of the application.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "namespace",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The namespace of the application.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "version",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The version of the application.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "InstrumentationsOptions",
+      "slug": "instrumentationsoptions",
+      "docs": "Toggles for built-in automatic instrumentations.\n\nNote: some toggles only apply on specific platforms.\nThe plugin silently ignores toggles that do not apply on the current platform.",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "anrTracking",
+          "tags": [
+            {
+              "text": "false",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Detect Application Not Responding events on the main thread.\n\nOnly available for Android.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "console",
+          "tags": [
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Capture `console.warn` and `console.error` calls.\n\nOnly available for Web.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "errors",
+          "tags": [
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Capture uncaught errors and unhandled promise rejections.\n\nOnly available for Web.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "nativeCrashReporting",
+          "tags": [
+            {
+              "text": "false",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Capture native crashes (reported on the next session).\n\nOnly available for Android and iOS.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "performance",
+          "tags": [
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Capture `fetch` and `XHR` performance entries.\n\nOnly available for Web.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "view",
+          "tags": [
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Capture History API navigation as view changes.\n\nOnly available for Web.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "webVitals",
+          "tags": [
+            {
+              "text": "true",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Capture Core Web Vitals (LCP, FID, CLS, INP, TTFB).\n\nOnly available for Web.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "UserMetadata",
+      "slug": "usermetadata",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "attributes",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Additional key-value attributes for the user.",
+          "complexTypes": [],
+          "type": "{ [key: string]: string; } | undefined"
+        },
+        {
+          "name": "email",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The user's email address.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "fullName",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The user's full name.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "id",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The user's ID.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "username",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The user's username.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "ViewMetadata",
+      "slug": "viewmetadata",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "name",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The name of the view.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PushErrorOptions",
+      "slug": "pusherroroptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "context",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Additional context attached to the error.",
+          "complexTypes": [],
+          "type": "{ [key: string]: string; } | undefined"
+        },
+        {
+          "name": "fatal",
+          "tags": [
+            {
+              "text": "false",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mark the error as fatal (e.g. caused a crash).",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "stackFrames",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Pre-parsed stack frames generated by `stacktrace.js`.",
+          "complexTypes": [
+            "StackFrame"
+          ],
+          "type": "StackFrame[] | undefined"
+        },
+        {
+          "name": "type",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The error type (e.g. `'TypeError'`).",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The error message.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "StackFrame",
+      "slug": "stackframe",
+      "docs": "Subset of the stacktrace generated by `stacktrace.js`.",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "columnNumber",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "fileName",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "functionName",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "lineNumber",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "PushEventOptions",
+      "slug": "pusheventoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "attributes",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Key-value attributes attached to the event.",
+          "complexTypes": [],
+          "type": "{ [key: string]: string; } | undefined"
+        },
+        {
+          "name": "domain",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Logical grouping for the event.\nDefaults to the platform domain (`'web'`, `'android'`, `'ios'`).",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "name",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The name of the event.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PushLogOptions",
+      "slug": "pushlogoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "context",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Additional context attached to the log.",
+          "complexTypes": [],
+          "type": "{ [key: string]: string; } | undefined"
+        },
+        {
+          "name": "level",
+          "tags": [
+            {
+              "text": "'info'",
+              "name": "default"
+            },
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The log level.",
+          "complexTypes": [
+            "LogLevel"
+          ],
+          "type": "LogLevel"
+        },
+        {
+          "name": "message",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The log message.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PushMeasurementOptions",
+      "slug": "pushmeasurementoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "context",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Additional context attached to the measurement.",
+          "complexTypes": [],
+          "type": "{ [key: string]: string; } | undefined"
+        },
+        {
+          "name": "type",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The measurement type (e.g. `'custom_latency'`).",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "values",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Key-value numeric measurements.",
+          "complexTypes": [],
+          "type": "{ [key: string]: number; }"
+        }
+      ]
+    },
+    {
+      "name": "SetSessionOptions",
+      "slug": "setsessionoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "attributes",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The session attributes.",
+          "complexTypes": [],
+          "type": "{ [key: string]: string; } | undefined"
+        },
+        {
+          "name": "id",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Optional session ID. A UUID v4 is generated when omitted.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [
+    {
+      "name": "LogLevel",
+      "slug": "loglevel",
+      "docs": "",
+      "types": [
+        {
+          "text": "'debug'",
+          "complexTypes": []
+        },
+        {
+          "text": "'error'",
+          "complexTypes": []
+        },
+        {
+          "text": "'info'",
+          "complexTypes": []
+        },
+        {
+          "text": "'log'",
+          "complexTypes": []
+        },
+        {
+          "text": "'trace'",
+          "complexTypes": []
+        },
+        {
+          "text": "'warn'",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "SetUserOptions",
+      "slug": "setuseroptions",
+      "docs": "",
+      "types": [
+        {
+          "text": "UserMetadata",
+          "complexTypes": [
+            "UserMetadata"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SetViewOptions",
+      "slug": "setviewoptions",
+      "docs": "",
+      "types": [
+        {
+          "text": "ViewMetadata",
+          "complexTypes": [
+            "ViewMetadata"
+          ]
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": [
+    {
+      "name": "GrafanaFaro",
+      "slug": "grafanafaro",
+      "properties": [
+        {
+          "name": "apiKey",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The API key sent as the `x-api-key` header.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "appEnvironment",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The environment of the application (e.g. `production`, `staging`).",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "appName",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The name of the application.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "appNamespace",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The namespace of the application.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "appVersion",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The version of the application.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "instrumentations",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Toggles for built-in automatic instrumentations.\n\nOnly the toggles that apply at build time on Android and iOS are honored.",
+          "complexTypes": [],
+          "type": "{ anrTracking?: boolean | undefined; nativeCrashReporting?: boolean | undefined; } | undefined"
+        },
+        {
+          "name": "url",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'https://faro-collector-prod.grafana.net/collect/<token>'",
+              "name": "example"
+            }
+          ],
+          "docs": "The Faro collector endpoint URL.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ],
+      "docs": "Build-time configuration for the Grafana Faro plugin.\n\nWhen `url` and `appName` are both provided, the native plugin\nauto-initializes during app startup. This allows native crash and ANR\nhandlers to be installed before any JavaScript code runs. Calling\n`GrafanaFaro.initialize(...)` from JavaScript afterwards is not required\nand will fail with an `already initialized` error.\n\nOnly applies to Android and iOS."
+    }
+  ]
+}

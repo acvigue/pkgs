@@ -1,0 +1,510 @@
+{
+  "api": {
+    "name": "PedometerPlugin",
+    "slug": "pedometerplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "getMeasurement",
+        "signature": "(options?: GetMeasurementOptions | undefined) => Promise<GetMeasurementResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GetMeasurementOptions | undefined"
+          }
+        ],
+        "returns": "Promise<Measurement>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Retrieve the pedometer data (for a specific time range).\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "Measurement",
+          "GetMeasurementOptions",
+          "GetMeasurementResult"
+        ],
+        "slug": "getmeasurement"
+      },
+      {
+        "name": "isAvailable",
+        "signature": "() => Promise<IsAvailableResult>",
+        "parameters": [],
+        "returns": "Promise<IsAvailableResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Check which features are available on the device.",
+        "complexTypes": [
+          "IsAvailableResult"
+        ],
+        "slug": "isavailable"
+      },
+      {
+        "name": "startMeasurementUpdates",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Start receiving updates for the pedometer data.\n\nOnly available on Android and iOS.",
+        "complexTypes": [],
+        "slug": "startmeasurementupdates"
+      },
+      {
+        "name": "stopMeasurementUpdates",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Stop receiving updates for the pedometer data.\n\nOnly available on Android and iOS.",
+        "complexTypes": [],
+        "slug": "stopmeasurementupdates"
+      },
+      {
+        "name": "checkPermissions",
+        "signature": "() => Promise<PermissionStatus>",
+        "parameters": [],
+        "returns": "Promise<PermissionStatus>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Check permissions for the plugin.",
+        "complexTypes": [
+          "PermissionStatus"
+        ],
+        "slug": "checkpermissions"
+      },
+      {
+        "name": "requestPermissions",
+        "signature": "() => Promise<PermissionStatus>",
+        "parameters": [],
+        "returns": "Promise<PermissionStatus>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Request permissions for the plugin.",
+        "complexTypes": [
+          "PermissionStatus"
+        ],
+        "slug": "requestpermissions"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'measurement', listenerFunc: (event: MeasurementEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'measurement'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: Measurement) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when the pedometer data is updated.\n\nWhen the app is suspended, the delivery of updates stops temporarily.\nWhen the app is resumed, the updates will continue from where they left off.\n\n**Note:** The `startMeasurementUpdates` method must be called\nbefore this event can be received.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "MeasurementEvent"
+        ],
+        "slug": "addlistenermeasurement-"
+      },
+      {
+        "name": "removeAllListeners",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Remove all listeners for this plugin.",
+        "complexTypes": [],
+        "slug": "removealllisteners"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "Measurement",
+      "slug": "measurement",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "averageActivePace",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The average pace of the user, measured in seconds per meter.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "currentCadence",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The rate at which steps are taken, measured in steps per second.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "currentPace",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The current pace of the user, measured in seconds per meter.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "distance",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The estimated distance traveled by the user, measured in meters.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "end",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "1748874591694",
+              "name": "example"
+            }
+          ],
+          "docs": "The end date of the data in milliseconds since epoch.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "floorsAscended",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The number of floors ascended by the user.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "floorsDescended",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The number of floors descended by the user.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "numberOfSteps",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The number of steps taken by the user.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "start",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "1748874591694",
+              "name": "example"
+            }
+          ],
+          "docs": "The start date of the data in milliseconds since epoch.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "GetMeasurementOptions",
+      "slug": "getmeasurementoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "end",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "1748874591694",
+              "name": "example"
+            }
+          ],
+          "docs": "The end date for the query in milliseconds since epoch.\n\nOn **iOS**, this option must be provided.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "start",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "1748874591694",
+              "name": "example"
+            }
+          ],
+          "docs": "The start date for the query in milliseconds since epoch.\n\nOn **Android**, this is always set to the boot time of the device.\nOn **iOS**, this option must be provided.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        }
+      ]
+    },
+    {
+      "name": "IsAvailableResult",
+      "slug": "isavailableresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "cadence",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Indicates whether cadence tracking is available on the device.\n\nOn **Android**, this is always `false` because cadence tracking is not supported.",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "distance",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Indicates whether distance tracking is available on the device.\n\nOn **Android**, this is always `false` because distance tracking is not supported.",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "floorCounting",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Indicates whether floor counting is available on the device.\n\nOn **Android**, this is always `false` because floor counting is not supported.",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "pace",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Indicates whether pace tracking is available on the device.\n\nOn **Android**, this is always `false` because pace tracking is not supported.",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "stepCounting",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Indicates whether step counting is available on the device.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "PermissionStatus",
+      "slug": "permissionstatus",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "activityRecognition",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The permission state for the activity recognition feature.",
+          "complexTypes": [
+            "PermissionState"
+          ],
+          "type": "PermissionState"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [
+    {
+      "name": "GetMeasurementResult",
+      "slug": "getmeasurementresult",
+      "docs": "",
+      "types": [
+        {
+          "text": "Measurement",
+          "complexTypes": [
+            "Measurement"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PermissionState",
+      "slug": "permissionstate",
+      "docs": "",
+      "types": [
+        {
+          "text": "'prompt'",
+          "complexTypes": []
+        },
+        {
+          "text": "'prompt-with-rationale'",
+          "complexTypes": []
+        },
+        {
+          "text": "'granted'",
+          "complexTypes": []
+        },
+        {
+          "text": "'denied'",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "MeasurementEvent",
+      "slug": "measurementevent",
+      "docs": "",
+      "types": [
+        {
+          "text": "Measurement",
+          "complexTypes": [
+            "Measurement"
+          ]
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}

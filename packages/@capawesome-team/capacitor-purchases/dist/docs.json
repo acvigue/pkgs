@@ -1,0 +1,1332 @@
+{
+  "api": {
+    "name": "PurchasesPlugin",
+    "slug": "purchasesplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "finishTransaction",
+        "signature": "(options: FinishTransactionOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "FinishTransactionOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Finish a transaction.\n\nIndicates to the App Store that the app delivered the purchased content\nor enabled the service to finish the transaction.\n\nOnly available on Android and iOS (15.0+).",
+        "complexTypes": [
+          "FinishTransactionOptions"
+        ],
+        "slug": "finishtransaction"
+      },
+      {
+        "name": "getAllTransactions",
+        "signature": "() => Promise<GetAllTransactionsResult>",
+        "parameters": [],
+        "returns": "Promise<GetAllTransactionsResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Returns transaction details for all transactions made by the user\nwithin your app.\n\nOnly available on iOS (15.0+).",
+        "complexTypes": [
+          "GetAllTransactionsResult"
+        ],
+        "slug": "getalltransactions"
+      },
+      {
+        "name": "getCurrentTransactions",
+        "signature": "() => Promise<GetCurrentTransactionsResult>",
+        "parameters": [],
+        "returns": "Promise<GetCurrentTransactionsResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Returns transaction details for currently owned items bought within your app.\n\nOnly active subscriptions and non-consumed one-time purchases are returned.\n\nOnly available on Android and iOS (15.0+).",
+        "complexTypes": [
+          "GetCurrentTransactionsResult"
+        ],
+        "slug": "getcurrenttransactions"
+      },
+      {
+        "name": "getProductById",
+        "signature": "(options: GetProductByIdOptions) => Promise<GetProductByIdResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GetProductByIdOptions"
+          }
+        ],
+        "returns": "Promise<GetProductByIdResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.3.1"
+          }
+        ],
+        "docs": "Get product details by product ID.\n\nOnly available on Android and iOS (15.0+).",
+        "complexTypes": [
+          "GetProductByIdResult",
+          "GetProductByIdOptions"
+        ],
+        "slug": "getproductbyid"
+      },
+      {
+        "name": "getProductsByIds",
+        "signature": "(options: GetProductsByIdsOptions) => Promise<GetProductsByIdsResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GetProductsByIdsOptions"
+          }
+        ],
+        "returns": "Promise<GetProductsByIdsResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.3.3"
+          }
+        ],
+        "docs": "Get product details for multiple products by their IDs.\n\nOnly available on Android and iOS (15.0+).",
+        "complexTypes": [
+          "GetProductsByIdsResult",
+          "GetProductsByIdsOptions"
+        ],
+        "slug": "getproductsbyids"
+      },
+      {
+        "name": "getUnfinishedTransactions",
+        "signature": "() => Promise<GetUnfinishedTransactionsResult>",
+        "parameters": [],
+        "returns": "Promise<GetUnfinishedTransactionsResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Returns transaction details for all transactions that are not yet finished.\n\nCheck for unfinished transactions at least once every app launch to ensure\nthat all transactions are processed correctly.\n\nOnly available on Android and iOS (15.0+).",
+        "complexTypes": [
+          "GetUnfinishedTransactionsResult"
+        ],
+        "slug": "getunfinishedtransactions"
+      },
+      {
+        "name": "isAvailable",
+        "signature": "() => Promise<IsAvailableResult>",
+        "parameters": [],
+        "returns": "Promise<IsAvailableResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Check if in-app purchases are supported on the device.",
+        "complexTypes": [
+          "IsAvailableResult"
+        ],
+        "slug": "isavailable"
+      },
+      {
+        "name": "isIntroOfferAvailableForProduct",
+        "signature": "(options: IsIntroOfferAvailableForProductOptions) => Promise<IsIntroOfferAvailableForProductResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "IsIntroOfferAvailableForProductOptions"
+          }
+        ],
+        "returns": "Promise<IsIntroOfferAvailableForProductResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.3.2"
+          }
+        ],
+        "docs": "Check if an introductory offer is available for a product.\n\nOn **iOS**, this uses StoreKit 2's `isEligibleForIntroOffer` to check if the customer\nhas already used an introductory offer for any subscription within the same subscription group.\n\nOn **Android**, this checks if the product has any introductory pricing phases available.\nGoogle Play automatically filters offers based on eligibility when querying products,\nso if an intro offer is present, the user can purchase it.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "IsIntroOfferAvailableForProductResult",
+          "IsIntroOfferAvailableForProductOptions"
+        ],
+        "slug": "isintroofferavailableforproduct"
+      },
+      {
+        "name": "purchaseProduct",
+        "signature": "(options: PurchaseProductOptions) => Promise<PurchaseProductResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "PurchaseProductOptions"
+          }
+        ],
+        "returns": "Promise<PurchaseProductResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Purchase a product by its ID.\n\nMake sure to call `finishTransaction(...)` after the purchase is complete\nand the content has been delivered or the service has been enabled.\n\nOnly available on Android and iOS (15.0+).",
+        "complexTypes": [
+          "PurchaseProductResult",
+          "PurchaseProductOptions"
+        ],
+        "slug": "purchaseproduct"
+      },
+      {
+        "name": "syncTransactions",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Sync transactions with the App Store.\n\nThis method is used to ensure that all transactions are up-to-date and\nmethods like `getCurrentTransactions` return the latest transactions.\n\nOn **iOS**, calling this method will display a system dialog to the user\nasking them to authenticate with their App Store credentials. Call this\nmethod only in response to an explicit user action.\n\nOn **Android**, this method silently queries and refreshes purchases from\nGoogle Play without user interaction.\n\nOnly available on Android and iOS (15.0+).",
+        "complexTypes": [],
+        "slug": "synctransactions"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "FinishTransactionOptions",
+      "slug": "finishtransactionoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "transactionId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The ID of the transaction to finish.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "GetAllTransactionsResult",
+      "slug": "getalltransactionsresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "transactions",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The transactions for the user.",
+          "complexTypes": [
+            "Transaction"
+          ],
+          "type": "Transaction[]"
+        }
+      ]
+    },
+    {
+      "name": "Transaction",
+      "slug": "transaction",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The unique identifier for the transaction.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "verificationResult",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The JWS (JSON Web Signature) representation of the transaction verification result.\n\nPass this to your server to validate the purchase.\n\nIf the transaction could not be verified, this will not be present.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "token",
+          "tags": [
+            {
+              "text": "0.2.1",
+              "name": "since"
+            }
+          ],
+          "docs": "A unique identifier that represents the user and the product ID\nfor the in-app product they purchased.\n\nPass this to your server to validate the purchase.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "productId",
+          "tags": [
+            {
+              "text": "0.3.2",
+              "name": "since"
+            }
+          ],
+          "docs": "The product identifier associated with the transaction.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "originalJson",
+          "tags": [
+            {
+              "text": "0.3.2",
+              "name": "since"
+            }
+          ],
+          "docs": "The original JSON purchase data.\n\nPass this to your server to validate the purchase.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "signature",
+          "tags": [
+            {
+              "text": "0.3.2",
+              "name": "since"
+            }
+          ],
+          "docs": "The RSA signature for purchase verification.\n\nPass this to your server to validate the purchase.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "planType",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The billing plan type the user committed to when this transaction was made.\n\nOnly available on iOS (26.4+).",
+          "complexTypes": [
+            "BillingPlanType"
+          ],
+          "type": "BillingPlanType"
+        },
+        {
+          "name": "commitmentInfo",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The commitment details for transactions made under a billing plan that\nincludes a commitment (e.g. monthly with 12-month commitment).\n\nOnly available on iOS (26.4+).",
+          "complexTypes": [
+            "TransactionCommitmentInfo"
+          ],
+          "type": "TransactionCommitmentInfo"
+        }
+      ]
+    },
+    {
+      "name": "TransactionCommitmentInfo",
+      "slug": "transactioncommitmentinfo",
+      "docs": "The commitment details for a transaction.",
+      "tags": [
+        {
+          "text": "0.3.8",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "billingPeriodNumber",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            },
+            {
+              "text": "3",
+              "name": "example"
+            }
+          ],
+          "docs": "The 1-based number of the current billing period within the commitment.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "totalBillingPeriods",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            },
+            {
+              "text": "12",
+              "name": "example"
+            }
+          ],
+          "docs": "The total number of billing periods in the commitment.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "expirationDate",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            },
+            {
+              "text": "'2027-05-13T00:00:00.000Z'",
+              "name": "example"
+            }
+          ],
+          "docs": "The date the commitment expires, as an ISO 8601 string.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "price",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            },
+            {
+              "text": "9.99",
+              "name": "example"
+            }
+          ],
+          "docs": "The price charged for this billing period, as a decimal number.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "GetCurrentTransactionsResult",
+      "slug": "getcurrenttransactionsresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "transactions",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The current transactions for the user.",
+          "complexTypes": [
+            "Transaction"
+          ],
+          "type": "Transaction[]"
+        }
+      ]
+    },
+    {
+      "name": "GetProductByIdResult",
+      "slug": "getproductbyidresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "product",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The product details.",
+          "complexTypes": [
+            "Product"
+          ],
+          "type": "Product"
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "slug": "product",
+      "docs": "Represents an in-app product available for purchase.",
+      "tags": [
+        {
+          "text": "0.3.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "id",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "'com.example.product.coins_100'",
+              "name": "example"
+            }
+          ],
+          "docs": "The unique product identifier.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "displayName",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "'100 Gold Coins'",
+              "name": "example"
+            }
+          ],
+          "docs": "The localized display name of the product.\n\nOn Android, this uses ProductDetails.getName().\nOn iOS, this uses Product.displayName.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "'Get 100 gold coins to use in the game'",
+              "name": "example"
+            }
+          ],
+          "docs": "The localized description of the product.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "displayPrice",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "'$9.99'",
+              "name": "example"
+            }
+          ],
+          "docs": "The localized price string, formatted for display.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "price",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "9.99",
+              "name": "example"
+            }
+          ],
+          "docs": "The price as a decimal number.\n\nOn Android, this is calculated from priceAmountMicros / 1,000,000.\nOn iOS, this uses Product.price as a decimal.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "currencyCode",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "'USD'",
+              "name": "example"
+            }
+          ],
+          "docs": "The ISO 4217 currency code.\n\nOn Android, this uses priceCurrencyCode.\nOn iOS, this uses priceFormatStyle.currencyCode.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The type of product.",
+          "complexTypes": [
+            "ProductType"
+          ],
+          "type": "ProductType"
+        },
+        {
+          "name": "pricingTerms",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The pricing terms available for the product, one entry per billing plan.\n\nOnly present for auto-renewable subscriptions that are configured with\nmultiple billing plans (e.g. monthly with 12-month commitment).\n\nOnly available on iOS (26.4+).",
+          "complexTypes": [
+            "PricingTerms"
+          ],
+          "type": "PricingTerms[] | undefined"
+        }
+      ]
+    },
+    {
+      "name": "PricingTerms",
+      "slug": "pricingterms",
+      "docs": "The pricing terms for a billing plan of an auto-renewable subscription.",
+      "tags": [
+        {
+          "text": "0.3.8",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "planType",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The plan type the pricing terms apply to.",
+          "complexTypes": [
+            "BillingPlanType"
+          ],
+          "type": "BillingPlanType"
+        },
+        {
+          "name": "price",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            },
+            {
+              "text": "9.99",
+              "name": "example"
+            }
+          ],
+          "docs": "The price billed per billing period, as a decimal number.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "displayPrice",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            },
+            {
+              "text": "'$9.99'",
+              "name": "example"
+            }
+          ],
+          "docs": "The localized price string billed per billing period, formatted for display.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "period",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The duration of one billing period.",
+          "complexTypes": [
+            "SubscriptionPeriod"
+          ],
+          "type": "SubscriptionPeriod"
+        },
+        {
+          "name": "commitmentInfo",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The total commitment details that apply to this billing plan.",
+          "complexTypes": [
+            "PricingTermsCommitmentInfo"
+          ],
+          "type": "PricingTermsCommitmentInfo"
+        }
+      ]
+    },
+    {
+      "name": "SubscriptionPeriod",
+      "slug": "subscriptionperiod",
+      "docs": "A length of time for a subscription period.",
+      "tags": [
+        {
+          "text": "0.3.8",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "value",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            },
+            {
+              "text": "1",
+              "name": "example"
+            }
+          ],
+          "docs": "The number of units in the period.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "unit",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The unit of time for the period.",
+          "complexTypes": [
+            "SubscriptionPeriodUnit"
+          ],
+          "type": "SubscriptionPeriodUnit"
+        }
+      ]
+    },
+    {
+      "name": "PricingTermsCommitmentInfo",
+      "slug": "pricingtermscommitmentinfo",
+      "docs": "The total commitment details of a billing plan.",
+      "tags": [
+        {
+          "text": "0.3.8",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "price",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            },
+            {
+              "text": "119.88",
+              "name": "example"
+            }
+          ],
+          "docs": "The total committed price, as a decimal number.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "displayPrice",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            },
+            {
+              "text": "'$119.88'",
+              "name": "example"
+            }
+          ],
+          "docs": "The localized total committed price string, formatted for display.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "period",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The total commitment duration.",
+          "complexTypes": [
+            "SubscriptionPeriod"
+          ],
+          "type": "SubscriptionPeriod"
+        }
+      ]
+    },
+    {
+      "name": "GetProductByIdOptions",
+      "slug": "getproductbyidoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "productCategory",
+          "tags": [
+            {
+              "text": "0.3.3",
+              "name": "since"
+            }
+          ],
+          "docs": "The category of product to fetch.\n\nIf not specified, the plugin will query both categories.\n\nOnly available on Android.",
+          "complexTypes": [
+            "ProductCategory"
+          ],
+          "type": "ProductCategory"
+        },
+        {
+          "name": "productId",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "'com.example.product.coins_100'",
+              "name": "example"
+            }
+          ],
+          "docs": "The product ID of the product to retrieve.\n\nOn Android, this is the Product ID configured in Google Play Console.\nOn iOS, this is the Product ID configured in App Store Connect.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "GetProductsByIdsResult",
+      "slug": "getproductsbyidsresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.3",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "products",
+          "tags": [
+            {
+              "text": "0.3.3",
+              "name": "since"
+            }
+          ],
+          "docs": "The product details for the requested products.\n\nNote: If some products are not found, they will not be included in the array.\nThe array may contain fewer products than requested.",
+          "complexTypes": [
+            "Product"
+          ],
+          "type": "Product[]"
+        }
+      ]
+    },
+    {
+      "name": "GetProductsByIdsOptions",
+      "slug": "getproductsbyidsoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.3",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "productCategory",
+          "tags": [
+            {
+              "text": "0.3.3",
+              "name": "since"
+            }
+          ],
+          "docs": "The category of products to fetch.\n\nIf not specified, the plugin will query both categories.\n\nOnly available on Android.",
+          "complexTypes": [
+            "ProductCategory"
+          ],
+          "type": "ProductCategory"
+        },
+        {
+          "name": "productIds",
+          "tags": [
+            {
+              "text": "0.3.3",
+              "name": "since"
+            },
+            {
+              "text": "['com.example.product.coins_100', 'com.example.product.coins_500']",
+              "name": "example"
+            }
+          ],
+          "docs": "The product IDs of the products to retrieve.\n\nOn Android, these are the Product IDs configured in Google Play Console.\nOn iOS, these are the Product IDs configured in App Store Connect.",
+          "complexTypes": [],
+          "type": "string[]"
+        }
+      ]
+    },
+    {
+      "name": "GetUnfinishedTransactionsResult",
+      "slug": "getunfinishedtransactionsresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "transactions",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The unfinished transactions for the user.",
+          "complexTypes": [
+            "Transaction"
+          ],
+          "type": "Transaction[]"
+        }
+      ]
+    },
+    {
+      "name": "IsAvailableResult",
+      "slug": "isavailableresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isAvailable",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Indicates whether in-app purchases are available on the device.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsIntroOfferAvailableForProductResult",
+      "slug": "isintroofferavailableforproductresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.2",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isIntroOfferAvailable",
+          "tags": [
+            {
+              "text": "0.3.2",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether an introductory offer is available for the product.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsIntroOfferAvailableForProductOptions",
+      "slug": "isintroofferavailableforproductoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.2",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "productId",
+          "tags": [
+            {
+              "text": "0.3.2",
+              "name": "since"
+            }
+          ],
+          "docs": "The product ID of the subscription to check.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PurchaseProductResult",
+      "slug": "purchaseproductresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "transaction",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The transaction that was created as a result of the purchase.",
+          "complexTypes": [
+            "Transaction"
+          ],
+          "type": "Transaction"
+        }
+      ]
+    },
+    {
+      "name": "PurchaseProductOptions",
+      "slug": "purchaseproductoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "basePlanId",
+          "tags": [
+            {
+              "text": "0.3.5",
+              "name": "since"
+            }
+          ],
+          "docs": "The base plan ID of the subscription to purchase.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "offerId",
+          "tags": [
+            {
+              "text": "0.3.5",
+              "name": "since"
+            }
+          ],
+          "docs": "The offer ID of the subscription offer to purchase.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "planType",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The billing plan type to purchase for a monthly-with-12-month-commitment\nauto-renewable subscription.\n\nOnly available on iOS (26.4+).",
+          "complexTypes": [
+            "BillingPlanType"
+          ],
+          "type": "BillingPlanType"
+        },
+        {
+          "name": "productId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The product ID of the product to purchase.\n\nOn **Android**, this is the Product ID configured in Google Play Console.\nOn **iOS**, this is the Product ID configured in App Store Connect.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "BillingPlanType",
+      "slug": "billingplantype",
+      "members": [
+        {
+          "name": "Monthly",
+          "value": "'MONTHLY'",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The subscription is billed once per renewal period."
+        },
+        {
+          "name": "UpFront",
+          "value": "'UP_FRONT'",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The subscription is paid in full upfront at the start of the commitment period."
+        }
+      ]
+    },
+    {
+      "name": "ProductType",
+      "slug": "producttype",
+      "members": [
+        {
+          "name": "Consumable",
+          "value": "'CONSUMABLE'",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            }
+          ],
+          "docs": "A consumable in-app product.\n\nOn Android, this is ProductType.INAPP.\nOn iOS, this is Product.ProductType.consumable."
+        },
+        {
+          "name": "NonConsumable",
+          "value": "'NON_CONSUMABLE'",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            }
+          ],
+          "docs": "A non-consumable in-app product.\n\nOn iOS, this is Product.ProductType.nonConsumable.\n\nOnly available on iOS."
+        },
+        {
+          "name": "AutoRenewableSubscription",
+          "value": "'AUTO_RENEWABLE_SUBSCRIPTION'",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            }
+          ],
+          "docs": "An auto-renewable subscription.\n\nOn Android, this is ProductType.SUBS.\nOn iOS, this is Product.ProductType.autoRenewable."
+        },
+        {
+          "name": "NonRenewableSubscription",
+          "value": "'NON_RENEWABLE_SUBSCRIPTION'",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            }
+          ],
+          "docs": "A non-renewing subscription.\n\nOn iOS, this is Product.ProductType.nonRenewable.\n\nOnly available on iOS."
+        }
+      ]
+    },
+    {
+      "name": "SubscriptionPeriodUnit",
+      "slug": "subscriptionperiodunit",
+      "members": [
+        {
+          "name": "Day",
+          "value": "'DAY'",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Week",
+          "value": "'WEEK'",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Month",
+          "value": "'MONTH'",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Year",
+          "value": "'YEAR'",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Unknown",
+          "value": "'UNKNOWN'",
+          "tags": [
+            {
+              "text": "0.3.8",
+              "name": "since"
+            }
+          ],
+          "docs": "The unit of time is not recognized by this plugin version."
+        }
+      ]
+    },
+    {
+      "name": "ProductCategory",
+      "slug": "productcategory",
+      "members": [
+        {
+          "name": "InApp",
+          "value": "'IN_APP'",
+          "tags": [
+            {
+              "text": "0.3.3",
+              "name": "since"
+            }
+          ],
+          "docs": "In-app products (consumables and non-consumables).\n\nOn Android, this maps to `BillingClient.ProductType.INAPP`."
+        },
+        {
+          "name": "Subscription",
+          "value": "'SUBSCRIPTION'",
+          "tags": [
+            {
+              "text": "0.3.3",
+              "name": "since"
+            }
+          ],
+          "docs": "Subscription products.\n\nOn Android, this maps to `BillingClient.ProductType.SUBS`."
+        }
+      ]
+    }
+  ],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

@@ -1,0 +1,1293 @@
+{
+  "api": {
+    "name": "SpeechRecognitionPlugin",
+    "slug": "speechrecognitionplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "getLanguages",
+        "signature": "() => Promise<GetLanguagesResult>",
+        "parameters": [],
+        "returns": "Promise<GetLanguagesResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Get the available languages for speech recognition.\n\n**Attention**: On Android, this method is unfortunately not supported\nby all devices. If the method is not supported, the promise will never resolve.\nIt's recommended to set a timeout for the promise.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GetLanguagesResult"
+        ],
+        "slug": "getlanguages"
+      },
+      {
+        "name": "getOnDeviceLanguages",
+        "signature": "() => Promise<GetOnDeviceLanguagesResult>",
+        "parameters": [],
+        "returns": "Promise<GetOnDeviceLanguagesResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "8.1.0"
+          }
+        ],
+        "docs": "Get the available on-device languages for speech recognition.\n\nOnly available on Android (SDK 33+) and iOS (26+).",
+        "complexTypes": [
+          "GetOnDeviceLanguagesResult"
+        ],
+        "slug": "getondevicelanguages"
+      },
+      {
+        "name": "downloadOnDeviceLanguage",
+        "signature": "(options: DownloadOnDeviceLanguageOptions, callback: DownloadOnDeviceLanguageCallback) => Promise<CallbackId>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "DownloadOnDeviceLanguageOptions"
+          },
+          {
+            "name": "callback",
+            "docs": "",
+            "type": "DownloadOnDeviceLanguageCallback"
+          }
+        ],
+        "returns": "Promise<string>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "8.1.0"
+          }
+        ],
+        "docs": "Download an on-device language model for speech recognition.\n\n**Note**: On Android, this might trigger user interaction to approve the download.\n\n**Note**: On Android (SDK 33), the `callback` is never invoked because\nprogress tracking is only available on SDK 34+. Use {@link getOnDeviceLanguages}\nto verify when the download completes.\n\nOnly available on Android (SDK 33+) and iOS (26+).",
+        "complexTypes": [
+          "DownloadOnDeviceLanguageOptions",
+          "DownloadOnDeviceLanguageCallback",
+          "CallbackId"
+        ],
+        "slug": "downloadondevicelanguage"
+      },
+      {
+        "name": "isAvailable",
+        "signature": "() => Promise<IsAvailableResult>",
+        "parameters": [],
+        "returns": "Promise<IsAvailableResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Check if the speech recognizer is available on the device.",
+        "complexTypes": [
+          "IsAvailableResult"
+        ],
+        "slug": "isavailable"
+      },
+      {
+        "name": "isListening",
+        "signature": "() => Promise<IsListeningResult>",
+        "parameters": [],
+        "returns": "Promise<IsListeningResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Check if the speech recognizer is currently listening.",
+        "complexTypes": [
+          "IsListeningResult"
+        ],
+        "slug": "islistening"
+      },
+      {
+        "name": "startListening",
+        "signature": "(options?: StartListeningOptions | undefined) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "StartListeningOptions | undefined"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Start listening for speech.",
+        "complexTypes": [
+          "StartListeningOptions"
+        ],
+        "slug": "startlistening"
+      },
+      {
+        "name": "stopListening",
+        "signature": "(options?: StopListeningOptions | undefined) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "StopListeningOptions | undefined"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Stop listening for speech.",
+        "complexTypes": [
+          "StopListeningOptions"
+        ],
+        "slug": "stoplistening"
+      },
+      {
+        "name": "checkPermissions",
+        "signature": "() => Promise<PermissionStatus>",
+        "parameters": [],
+        "returns": "Promise<PermissionStatus>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Check permissions for the plugin.",
+        "complexTypes": [
+          "PermissionStatus"
+        ],
+        "slug": "checkpermissions"
+      },
+      {
+        "name": "requestPermissions",
+        "signature": "(permissions?: SpeechRecognitionPluginPermission | undefined) => Promise<PermissionStatus>",
+        "parameters": [
+          {
+            "name": "permissions",
+            "docs": "",
+            "type": "SpeechRecognitionPluginPermission | undefined"
+          }
+        ],
+        "returns": "Promise<PermissionStatus>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          },
+          {
+            "name": "example",
+            "text": "['audioRecording', 'speechRecognition']"
+          },
+          {
+            "name": "default",
+            "text": "['speechRecognition']"
+          }
+        ],
+        "docs": "Request permissions for the plugin.",
+        "complexTypes": [
+          "PermissionStatus",
+          "SpeechRecognitionPluginPermission"
+        ],
+        "slug": "requestpermissions"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'end', listenerFunc: () => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'end'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "() => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when the speech recognizer has stopped listening.",
+        "complexTypes": [
+          "PluginListenerHandle"
+        ],
+        "slug": "addlistenerend-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'error', listenerFunc: (event: ErrorEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'error'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: ErrorEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when an error occurs.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "ErrorEvent"
+        ],
+        "slug": "addlistenererror-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'partialResult', listenerFunc: (event: PartialResultEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'partialResult'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: PartialResultEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when a partial result is available.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "PartialResultEvent"
+        ],
+        "slug": "addlistenerpartialresult-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'result', listenerFunc: (event: ResultEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'result'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: ResultEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when the final results are available.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "ResultEvent"
+        ],
+        "slug": "addlistenerresult-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'speechEnd', listenerFunc: () => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'speechEnd'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "() => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when the user has stopped speaking.\n\nOnly available on Android and Web.",
+        "complexTypes": [
+          "PluginListenerHandle"
+        ],
+        "slug": "addlistenerspeechend-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'speechStart', listenerFunc: () => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'speechStart'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "() => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when the user has started to speak.\n\nOnly available on Android and Web.",
+        "complexTypes": [
+          "PluginListenerHandle"
+        ],
+        "slug": "addlistenerspeechstart-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'start', listenerFunc: () => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'start'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "() => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when the speech recognizer has started listening.",
+        "complexTypes": [
+          "PluginListenerHandle"
+        ],
+        "slug": "addlistenerstart-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'soundLevel', listenerFunc: (event: SoundLevelEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'soundLevel'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: SoundLevelEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.5.0"
+          }
+        ],
+        "docs": "Called when the sound level changes during speech recognition.\n\n**Attention**: There is no guarantee that this method will be called.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "SoundLevelEvent"
+        ],
+        "slug": "addlistenersoundlevel-"
+      },
+      {
+        "name": "removeAllListeners",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Remove all listeners for this plugin.",
+        "complexTypes": [],
+        "slug": "removealllisteners"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "GetLanguagesResult",
+      "slug": "getlanguagesresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "languages",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The supported languages for speech recognition as BCP-47 language tags.",
+          "complexTypes": [],
+          "type": "string[]"
+        }
+      ]
+    },
+    {
+      "name": "GetOnDeviceLanguagesResult",
+      "slug": "getondevicelanguagesresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "8.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "installedLanguages",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The installed on-device languages as BCP-47 language tags.",
+          "complexTypes": [],
+          "type": "string[]"
+        },
+        {
+          "name": "pendingLanguages",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The on-device languages whose download is scheduled or in progress\nas BCP-47 language tags.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string[] | undefined"
+        },
+        {
+          "name": "supportedLanguages",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The supported on-device languages as BCP-47 language tags.\n\nThese languages can be downloaded for on-device use\nusing the {@link downloadOnDeviceLanguage} method.",
+          "complexTypes": [],
+          "type": "string[]"
+        }
+      ]
+    },
+    {
+      "name": "DownloadOnDeviceLanguageOptions",
+      "slug": "downloadondevicelanguageoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "8.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "language",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            },
+            {
+              "text": "'en-US'",
+              "name": "example"
+            }
+          ],
+          "docs": "The BCP-47 language tag for the language to download.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "DownloadOnDeviceLanguageCallbackEvent",
+      "slug": "downloadondevicelanguagecallbackevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "8.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "progress",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            },
+            {
+              "text": "0.5",
+              "name": "example"
+            }
+          ],
+          "docs": "The download progress, as a percentage between 0 and 1.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "completed",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether the download is completed or not.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsAvailableResult",
+      "slug": "isavailableresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isAvailable",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether or not the speech recognizer is available on the device.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsListeningResult",
+      "slug": "islisteningresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isListening",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether or not the speech recognizer is currently listening.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "StartListeningOptions",
+      "slug": "startlisteningoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "audioSessionCategory",
+          "tags": [
+            {
+              "text": "7.2.0",
+              "name": "since"
+            },
+            {
+              "text": "AudioSessionCategory.Record",
+              "name": "default"
+            }
+          ],
+          "docs": "The audio session category to use for speech recognition.\n\nOnly available on iOS.",
+          "complexTypes": [
+            "AudioSessionCategory"
+          ],
+          "type": "AudioSessionCategory"
+        },
+        {
+          "name": "audioSessionMode",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            },
+            {
+              "text": "AudioSessionMode.Measurement",
+              "name": "default"
+            }
+          ],
+          "docs": "The audio session mode for speech recognition.\n\nOnly available on iOS.",
+          "complexTypes": [
+            "AudioSessionMode"
+          ],
+          "type": "AudioSessionMode"
+        },
+        {
+          "name": "contextualStrings",
+          "tags": [
+            {
+              "text": "7.3.0",
+              "name": "since"
+            },
+            {
+              "text": "https ://developer.apple.com/documentation/speech/sfspeechrecognitionrequest/contextualstrings",
+              "name": "see"
+            },
+            {
+              "text": "https ://developer.android.com/reference/android/speech/RecognizerIntent#EXTRA_BIASING_STRINGS",
+              "name": "see"
+            }
+          ],
+          "docs": "An array of phrases that should be recognized,\neven if they are not in the system vocabulary.\n\nOnly available on Android (SDK 33+) and iOS.",
+          "complexTypes": [],
+          "type": "string[] | undefined"
+        },
+        {
+          "name": "deactivateAudioSessionOnStop",
+          "tags": [
+            {
+              "text": "7.2.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            }
+          ],
+          "docs": "Whether or not to deactivate your app's audio session on stop.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "enableFormatting",
+          "tags": [
+            {
+              "text": "7.4.0",
+              "name": "since"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            }
+          ],
+          "docs": "Whether to add punctuation to speech recognition results.\n\n**Note**: On Android, this option does not work reliably\nas it varies depending on the device and TTS engine.\n\nOnly available on Android (SDK 33+) and iOS (+16).",
+          "complexTypes": [],
+          "type": "boolean"
+        },
+        {
+          "name": "language",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "'en-US'",
+              "name": "example"
+            }
+          ],
+          "docs": "The BC-47 language tag for the language to use for speech recognition.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "silenceThreshold",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "2000",
+              "name": "default"
+            }
+          ],
+          "docs": "The number of milliseconds of silence before the speech recognition ends.\n\n**Attention**: This option may not work reliably on all devices and platforms\nas it depends on the underlying speech recognition service. This is a limitation\nof the platform and not the plugin itself. Continuous listening by setting an\nextremely high value will not work.\n\nOnly available on Android (SDK 33+) and iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "taskHint",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            },
+            {
+              "text": "TaskHint.Unspecified",
+              "name": "default"
+            }
+          ],
+          "docs": "The type of task for which the speech recognition is being used for.\n\nOnly available on iOS.",
+          "complexTypes": [
+            "TaskHint"
+          ],
+          "type": "TaskHint"
+        },
+        {
+          "name": "requireOnDeviceRecognition",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            }
+          ],
+          "docs": "Whether to require on-device speech recognition.\n\nIf `true`, speech recognition will only use on-device models.\nIf the on-device model is not available, the call will fail with an error.\n\nOnly available on Android (SDK 33+) and iOS.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "useSpeechTranscriber",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            }
+          ],
+          "docs": "Whether to use the `SpeechTranscriber` API for on-device speech recognition.\n\nThis avoids the \"Speech data from this app will be sent to Apple\" permission dialog\nand only requires microphone permission.\nOn-device recognition is used implicitly when this option is set to `true`,\nso `requireOnDeviceRecognition` does not need to be set separately.\n\nOnly available on iOS (26+).",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "StopListeningOptions",
+      "slug": "stoplisteningoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.2.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "deactivateAudioSession",
+          "tags": [
+            {
+              "text": "7.2.0",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "default"
+            }
+          ],
+          "docs": "Whether or not to deactivate your app's audio session.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "PermissionStatus",
+      "slug": "permissionstatus",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "audioRecording",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Permission state for recording audio.",
+          "complexTypes": [
+            "PermissionState"
+          ],
+          "type": "PermissionState"
+        },
+        {
+          "name": "recordAudio",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            },
+            {
+              "text": "Use `speechRecognition` instead.",
+              "name": "deprecated"
+            }
+          ],
+          "docs": "Permission state for speech recognition.",
+          "complexTypes": [
+            "PermissionState"
+          ],
+          "type": "PermissionState"
+        },
+        {
+          "name": "speechRecognition",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Permission state for speech recognition.\n\nOnly available on iOS.",
+          "complexTypes": [
+            "PermissionState"
+          ],
+          "type": "PermissionState"
+        }
+      ]
+    },
+    {
+      "name": "SpeechRecognitionPluginPermission",
+      "slug": "speechrecognitionpluginpermission",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "permissions",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [
+            "SpeechRecognitionPermissionType"
+          ],
+          "type": "SpeechRecognitionPermissionType[]"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    },
+    {
+      "name": "ErrorEvent",
+      "slug": "errorevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "message",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The error message.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "PartialResultEvent",
+      "slug": "partialresultevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "result",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The partial result of the speech recognition.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "ResultEvent",
+      "slug": "resultevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "6.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "result",
+          "tags": [
+            {
+              "text": "6.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The final result of the speech recognition.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "SoundLevelEvent",
+      "slug": "soundlevelevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.5.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "level",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The sound level of the audio signal.\n\nThe value is normalized across platforms to a range of 0-100,\nwhere 0 represents minimum detected sound and 100 represents maximum sound level.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "AudioSessionCategory",
+      "slug": "audiosessioncategory",
+      "members": [
+        {
+          "name": "Record",
+          "value": "'RECORD'",
+          "tags": [
+            {
+              "text": "7.2.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The category for recording audio while also silencing playback audio."
+        },
+        {
+          "name": "PlayAndRecord",
+          "value": "'PLAY_AND_RECORD'",
+          "tags": [
+            {
+              "text": "7.2.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The category for recording (input) and playback (output) of audio."
+        }
+      ]
+    },
+    {
+      "name": "AudioSessionMode",
+      "slug": "audiosessionmode",
+      "members": [
+        {
+          "name": "Default",
+          "value": "'DEFAULT'",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Default mode that doesn't enable additional audio session features."
+        },
+        {
+          "name": "GameChat",
+          "value": "'GAME_CHAT'",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for chat communication over VoIP or internet, optimized for low latency."
+        },
+        {
+          "name": "Measurement",
+          "value": "'MEASUREMENT'",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for high-quality measurement recordings with maximum dynamic range."
+        },
+        {
+          "name": "SpokenAudio",
+          "value": "'SPOKEN_AUDIO'",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for speech recording and transcription with optimized voice processing."
+        },
+        {
+          "name": "VideoChat",
+          "value": "'VIDEO_CHAT'",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for two-way video chat communications."
+        },
+        {
+          "name": "VideoRecording",
+          "value": "'VIDEO_RECORDING'",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for recording video content with high-quality audio."
+        },
+        {
+          "name": "VoiceChat",
+          "value": "'VOICE_CHAT'",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for voice chat communications."
+        }
+      ]
+    },
+    {
+      "name": "TaskHint",
+      "slug": "taskhint",
+      "members": [
+        {
+          "name": "Confirmation",
+          "value": "'CONFIRMATION'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Dictation",
+          "value": "'DICTATION'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Search",
+          "value": "'SEARCH'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        },
+        {
+          "name": "Unspecified",
+          "value": "'UNSPECIFIED'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": ""
+        }
+      ]
+    }
+  ],
+  "typeAliases": [
+    {
+      "name": "DownloadOnDeviceLanguageCallback",
+      "slug": "downloadondevicelanguagecallback",
+      "docs": "",
+      "types": [
+        {
+          "text": "(event: DownloadOnDeviceLanguageCallbackEvent | null, error: any): void",
+          "complexTypes": [
+            "DownloadOnDeviceLanguageCallbackEvent"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CallbackId",
+      "slug": "callbackid",
+      "docs": "",
+      "types": [
+        {
+          "text": "string",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "PermissionState",
+      "slug": "permissionstate",
+      "docs": "",
+      "types": [
+        {
+          "text": "'prompt'",
+          "complexTypes": []
+        },
+        {
+          "text": "'prompt-with-rationale'",
+          "complexTypes": []
+        },
+        {
+          "text": "'granted'",
+          "complexTypes": []
+        },
+        {
+          "text": "'denied'",
+          "complexTypes": []
+        }
+      ]
+    },
+    {
+      "name": "SpeechRecognitionPermissionType",
+      "slug": "speechrecognitionpermissiontype",
+      "docs": "",
+      "types": [
+        {
+          "text": "'audioRecording'",
+          "complexTypes": []
+        },
+        {
+          "text": "'speechRecognition'",
+          "complexTypes": []
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}

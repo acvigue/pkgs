@@ -1,0 +1,37 @@
+import { WebPlugin } from '@capacitor/core';
+import type { BluetoothLowEnergyPlugin, ConnectOptions, CreateBondOptions, GetConnectedDevicesResult, GetServicesOptions, GetServicesResult, IsAvailableResult, IsBondedOptions, IsBondedResult, IsEnabledResult, IsLocationEnabledResult, PermissionStatus, ReadCharacteristicOptions, ReadCharacteristicResult, ReadDescriptorOptions, ReadDescriptorResult, ReadRssiOptions, ReadRssiResult, RequestConnectionPriorityOptions, RequestMtuOptions, SetCharacteristicValueOptions, StartAdvertisingOptions, StartCharacteristicNotificationsOptions, StartForegroundServiceOptions, StopCharacteristicNotificationsOptions, WriteCharacteristicOptions } from './definitions';
+export declare class BluetoothLowEnergyWeb extends WebPlugin implements BluetoothLowEnergyPlugin {
+    connect(_options: ConnectOptions): Promise<void>;
+    createBond(_options: CreateBondOptions): Promise<void>;
+    disconnect(): Promise<void>;
+    discoverServices(): Promise<void>;
+    getConnectedDevices(): Promise<GetConnectedDevicesResult>;
+    getServices(_options: GetServicesOptions): Promise<GetServicesResult>;
+    isAvailable(): Promise<IsAvailableResult>;
+    isBonded(_options: IsBondedOptions): Promise<IsBondedResult>;
+    isEnabled(): Promise<IsEnabledResult>;
+    isLocationEnabled(): Promise<IsLocationEnabledResult>;
+    initialize(): Promise<void>;
+    openAppSettings(): Promise<void>;
+    openBluetoothSettings(): Promise<void>;
+    openLocationSettings(): Promise<void>;
+    readCharacteristic(_options: ReadCharacteristicOptions): Promise<ReadCharacteristicResult>;
+    readDescriptor(_options: ReadDescriptorOptions): Promise<ReadDescriptorResult>;
+    readRssi(_options: ReadRssiOptions): Promise<ReadRssiResult>;
+    requestConnectionPriority(_options: RequestConnectionPriorityOptions): Promise<void>;
+    requestMtu(_options: RequestMtuOptions): Promise<void>;
+    setCharacteristicValue(_options: SetCharacteristicValueOptions): Promise<void>;
+    startAdvertising(_options: StartAdvertisingOptions): Promise<void>;
+    startCharacteristicNotifications(_options: StartCharacteristicNotificationsOptions): Promise<void>;
+    startScan(): Promise<void>;
+    startForegroundService(_options: StartForegroundServiceOptions): Promise<void>;
+    stopAdvertising(): Promise<void>;
+    stopCharacteristicNotifications(_options: StopCharacteristicNotificationsOptions): Promise<void>;
+    stopForegroundService(): Promise<void>;
+    stopScan(): Promise<void>;
+    writeCharacteristic(_options: WriteCharacteristicOptions): Promise<void>;
+    writeDescriptor(_options: WriteCharacteristicOptions): Promise<void>;
+    checkPermissions(): Promise<PermissionStatus>;
+    requestPermissions(): Promise<PermissionStatus>;
+    private createUnimplementedException;
+}

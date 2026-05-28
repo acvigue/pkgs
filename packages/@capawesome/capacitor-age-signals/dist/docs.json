@@ -1,0 +1,701 @@
+{
+  "api": {
+    "name": "AgeSignalsPlugin",
+    "slug": "agesignalsplugin",
+    "docs": "",
+    "tags": [
+      {
+        "text": "0.0.1",
+        "name": "since"
+      }
+    ],
+    "methods": [
+      {
+        "name": "checkAgeSignals",
+        "signature": "(options?: CheckAgeSignalsOptions | undefined) => Promise<CheckAgeSignalsResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "CheckAgeSignalsOptions | undefined"
+          }
+        ],
+        "returns": "Promise<CheckAgeSignalsResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.0.1"
+          }
+        ],
+        "docs": "Request the user's age signals.",
+        "complexTypes": [
+          "CheckAgeSignalsResult",
+          "CheckAgeSignalsOptions"
+        ],
+        "slug": "checkagesignals"
+      },
+      {
+        "name": "checkEligibility",
+        "signature": "() => Promise<CheckEligibilityResult>",
+        "parameters": [],
+        "returns": "Promise<CheckEligibilityResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.3.1"
+          }
+        ],
+        "docs": "Check if the user is eligible for age-gated features.\n\nOnly available on iOS.",
+        "complexTypes": [
+          "CheckEligibilityResult"
+        ],
+        "slug": "checkeligibility"
+      },
+      {
+        "name": "setUseFakeManager",
+        "signature": "(options: SetUseFakeManagerOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetUseFakeManagerOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.3.1"
+          }
+        ],
+        "docs": "Enable or disable the fake age signals manager for testing.\n\nOnly available on Android.",
+        "complexTypes": [
+          "SetUseFakeManagerOptions"
+        ],
+        "slug": "setusefakemanager"
+      },
+      {
+        "name": "setNextAgeSignalsResult",
+        "signature": "(options: SetNextAgeSignalsResultOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetNextAgeSignalsResultOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.3.1"
+          }
+        ],
+        "docs": "Set the next age signals result to be returned by the fake manager.\n\nOnly available on Android.",
+        "complexTypes": [
+          "SetNextAgeSignalsResultOptions"
+        ],
+        "slug": "setnextagesignalsresult"
+      },
+      {
+        "name": "setNextAgeSignalsException",
+        "signature": "(options: SetNextAgeSignalsExceptionOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "SetNextAgeSignalsExceptionOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.3.1"
+          }
+        ],
+        "docs": "Set the next exception to be thrown by the fake manager.\n\nOnly available on Android.",
+        "complexTypes": [
+          "SetNextAgeSignalsExceptionOptions"
+        ],
+        "slug": "setnextagesignalsexception"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "CheckAgeSignalsResult",
+      "slug": "checkagesignalsresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "userStatus",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The user's verification status.",
+          "complexTypes": [
+            "UserStatus"
+          ],
+          "type": "UserStatus"
+        },
+        {
+          "name": "ageLower",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "13",
+              "name": "example"
+            }
+          ],
+          "docs": "The (inclusive) lower bound of a supervised user's age range.\n\nOnly available when `userStatus` is `SUPERVISED`, `SUPERVISED_APPROVAL_PENDING`, or `SUPERVISED_APPROVAL_DENIED`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "ageUpper",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "15",
+              "name": "example"
+            }
+          ],
+          "docs": "The (inclusive) upper bound of a supervised user's age range.\n\nOnly available when `userStatus` is `SUPERVISED`, `SUPERVISED_APPROVAL_PENDING`, or `SUPERVISED_APPROVAL_DENIED` and the user's age is under 18.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "mostRecentApprovalDate",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"2024-01-15\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The effective from date of the most recent significant change that was approved.\nWhen an app is installed, the date of the most recent significant change prior to install is used.\n\nOnly available when `userStatus` is `SUPERVISED_APPROVAL_PENDING` or `SUPERVISED_APPROVAL_DENIED`.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "installId",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            },
+            {
+              "text": "\"abc123xyz\"",
+              "name": "example"
+            }
+          ],
+          "docs": "An ID assigned to supervised user installs by Google Play, used for the purposes of notifying you of revoked app approval.\n\nOnly available when `userStatus` is `SUPERVISED`, `SUPERVISED_APPROVAL_PENDING`, or `SUPERVISED_APPROVAL_DENIED`.\n\nOnly available on Android.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "ageRangeDeclaration",
+          "tags": [
+            {
+              "text": "0.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The age range declaration type.\n\nOnly available on iOS (26.2+).",
+          "complexTypes": [
+            "AgeRangeDeclaration"
+          ],
+          "type": "AgeRangeDeclaration"
+        }
+      ]
+    },
+    {
+      "name": "CheckAgeSignalsOptions",
+      "slug": "checkagesignalsoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.0.2",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "ageGates",
+          "tags": [
+            {
+              "text": "0.0.2",
+              "name": "since"
+            },
+            {
+              "text": "[13, 15, 18]",
+              "name": "default"
+            }
+          ],
+          "docs": "The age ranges that the user falls into.\nThe provided array must contain at least 2 and at most 3 ages.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "number[] | undefined"
+        }
+      ]
+    },
+    {
+      "name": "CheckEligibilityResult",
+      "slug": "checkeligibilityresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isEligible",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether the user is eligible for age-gated features.\n\nReturns `true` if the user is in an applicable region that requires\nadditional age-related obligations. Always returns `false` on macOS.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "SetUseFakeManagerOptions",
+      "slug": "setusefakemanageroptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "useFake",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            },
+            {
+              "text": "true",
+              "name": "example"
+            }
+          ],
+          "docs": "Whether to use the fake age signals manager for testing.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "SetNextAgeSignalsResultOptions",
+      "slug": "setnextagesignalsresultoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "userStatus",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The user's verification status.",
+          "complexTypes": [
+            "UserStatus"
+          ],
+          "type": "UserStatus"
+        },
+        {
+          "name": "ageLower",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "13",
+              "name": "example"
+            }
+          ],
+          "docs": "The (inclusive) lower bound of a supervised user's age range.\n\nOnly available when `userStatus` is `SUPERVISED`, `SUPERVISED_APPROVAL_PENDING`, or `SUPERVISED_APPROVAL_DENIED`.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "ageUpper",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "15",
+              "name": "example"
+            }
+          ],
+          "docs": "The (inclusive) upper bound of a supervised user's age range.\n\nOnly available when `userStatus` is `SUPERVISED`, `SUPERVISED_APPROVAL_PENDING`, or `SUPERVISED_APPROVAL_DENIED` and the user's age is under 18.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "mostRecentApprovalDate",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "\"2024-01-15\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The effective from date of the most recent significant change that was approved.\nWhen an app is installed, the date of the most recent significant change prior to install is used.\n\nOnly available when `userStatus` is `SUPERVISED_APPROVAL_PENDING` or `SUPERVISED_APPROVAL_DENIED`.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "installId",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            },
+            {
+              "text": "\"fake_install_id\"",
+              "name": "example"
+            }
+          ],
+          "docs": "An ID assigned to supervised user installs by Google Play, used for the purposes of notifying you of revoked app approval.\n\nOnly available when `userStatus` is `SUPERVISED`, `SUPERVISED_APPROVAL_PENDING`, or `SUPERVISED_APPROVAL_DENIED`.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "SetNextAgeSignalsExceptionOptions",
+      "slug": "setnextagesignalsexceptionoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.3.1",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "errorCode",
+          "tags": [
+            {
+              "text": "0.3.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The error code to be thrown by the fake manager.",
+          "complexTypes": [
+            "ErrorCode"
+          ],
+          "type": "ErrorCode"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "UserStatus",
+      "slug": "userstatus",
+      "members": [
+        {
+          "name": "Verified",
+          "value": "'VERIFIED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The user is over 18. Google verified the user's age using a commercially reasonable method such as a government-issued ID, credit card, or facial age estimation."
+        },
+        {
+          "name": "Supervised",
+          "value": "'SUPERVISED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The user has a supervised Google Account managed by a parent who sets their age.\nUse `ageLower` and `ageUpper` to determine the user's age range."
+        },
+        {
+          "name": "SupervisedApprovalPending",
+          "value": "'SUPERVISED_APPROVAL_PENDING'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The user has a supervised Google Account, and their supervising parent has not yet approved one or more pending significant changes.\nUse `ageLower` and `ageUpper` to determine the user's age range.\nUse `mostRecentApprovalDate` to determine the last significant change that was approved."
+        },
+        {
+          "name": "SupervisedApprovalDenied",
+          "value": "'SUPERVISED_APPROVAL_DENIED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The user has a supervised Google Account, and their supervising parent denied approval for one or more significant changes.\nUse `ageLower` and `ageUpper` to determine the user's age range.\nUse `mostRecentApprovalDate` to determine the last significant change that was approved."
+        },
+        {
+          "name": "Unknown",
+          "value": "'UNKNOWN'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The user's age is unknown and the user is in an applicable jurisdiction or region.\nTo obtain an age signal from Google Play, ask the user to visit the Play Store to resolve their status."
+        },
+        {
+          "name": "Declared",
+          "value": "'DECLARED'",
+          "tags": [
+            {
+              "text": "0.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The user has self-declared or guardian-declared their age.\n\nOnly available on Android."
+        },
+        {
+          "name": "Empty",
+          "value": "'EMPTY'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The user is either not in an applicable jurisdiction or region, or the user does not share their age with apps."
+        }
+      ]
+    },
+    {
+      "name": "AgeRangeDeclaration",
+      "slug": "agerangedeclaration",
+      "members": [
+        {
+          "name": "SelfDeclared",
+          "value": "'SELF_DECLARED'",
+          "tags": [
+            {
+              "text": "0.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The age range was self-declared by the user without external verification."
+        },
+        {
+          "name": "GuardianDeclared",
+          "value": "'GUARDIAN_DECLARED'",
+          "tags": [
+            {
+              "text": "0.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The age range was declared by a guardian without external verification."
+        },
+        {
+          "name": "Confirmed",
+          "value": "'CONFIRMED'",
+          "tags": [
+            {
+              "text": "0.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The age range was set using a scrutinized method, like a credit card or government ID."
+        }
+      ]
+    },
+    {
+      "name": "ErrorCode",
+      "slug": "errorcode",
+      "members": [
+        {
+          "name": "ApiNotAvailable",
+          "value": "'API_NOT_AVAILABLE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The Play Age Signals API is not available. The Play Store app version installed on the device might be old."
+        },
+        {
+          "name": "PlayStoreNotFound",
+          "value": "'PLAY_STORE_NOT_FOUND'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "No Play Store app is found on the device."
+        },
+        {
+          "name": "NetworkError",
+          "value": "'NETWORK_ERROR'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "No available network is found."
+        },
+        {
+          "name": "PlayServicesNotFound",
+          "value": "'PLAY_SERVICES_NOT_FOUND'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Play Services is not available or its version is too old."
+        },
+        {
+          "name": "CannotBindToService",
+          "value": "'CANNOT_BIND_TO_SERVICE'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Binding to the service in the Play Store has failed. This can be due to having an old Play Store version installed on the device or device memory is overloaded."
+        },
+        {
+          "name": "PlayStoreVersionOutdated",
+          "value": "'PLAY_STORE_VERSION_OUTDATED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The Play Store app needs to be updated."
+        },
+        {
+          "name": "PlayServicesVersionOutdated",
+          "value": "'PLAY_SERVICES_VERSION_OUTDATED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Play Services needs to be updated."
+        },
+        {
+          "name": "ClientTransientError",
+          "value": "'CLIENT_TRANSIENT_ERROR'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "There was a transient error in the client device."
+        },
+        {
+          "name": "AppNotOwned",
+          "value": "'APP_NOT_OWNED'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "The app was not installed by Google Play."
+        },
+        {
+          "name": "InternalError",
+          "value": "'INTERNAL_ERROR'",
+          "tags": [
+            {
+              "text": "0.0.1",
+              "name": "since"
+            }
+          ],
+          "docs": "Unknown internal error."
+        },
+        {
+          "name": "SdkVersionOutdated",
+          "value": "'SDK_VERSION_OUTDATED'",
+          "tags": [
+            {
+              "text": "0.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The Age Signals SDK version is outdated.\n\nOnly available on Android."
+        }
+      ]
+    }
+  ],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

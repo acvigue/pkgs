@@ -1,0 +1,1000 @@
+{
+  "api": {
+    "name": "OauthPlugin",
+    "slug": "oauthplugin",
+    "docs": "",
+    "tags": [
+      {
+        "text": "0.1.0",
+        "name": "since"
+      }
+    ],
+    "methods": [
+      {
+        "name": "decodeIdToken",
+        "signature": "(options: DecodeIdTokenOptions) => Promise<DecodeIdTokenResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "DecodeIdTokenOptions"
+          }
+        ],
+        "returns": "Promise<DecodeIdTokenResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Decode a JWT ID token without verification.",
+        "complexTypes": [
+          "DecodeIdTokenResult",
+          "DecodeIdTokenOptions"
+        ],
+        "slug": "decodeidtoken"
+      },
+      {
+        "name": "getAccessTokenExpirationDate",
+        "signature": "(options: GetAccessTokenExpirationDateOptions) => Promise<GetAccessTokenExpirationDateResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GetAccessTokenExpirationDateOptions"
+          }
+        ],
+        "returns": "Promise<GetAccessTokenExpirationDateResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Get the access token expiration date as an ISO 8601 string.",
+        "complexTypes": [
+          "GetAccessTokenExpirationDateResult",
+          "GetAccessTokenExpirationDateOptions"
+        ],
+        "slug": "getaccesstokenexpirationdate"
+      },
+      {
+        "name": "isAccessTokenAvailable",
+        "signature": "(options: IsAccessTokenAvailableOptions) => Promise<IsAccessTokenAvailableResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "IsAccessTokenAvailableOptions"
+          }
+        ],
+        "returns": "Promise<IsAccessTokenAvailableResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Check if an access token is available (non-null and non-empty).",
+        "complexTypes": [
+          "IsAccessTokenAvailableResult",
+          "IsAccessTokenAvailableOptions"
+        ],
+        "slug": "isaccesstokenavailable"
+      },
+      {
+        "name": "isAccessTokenExpired",
+        "signature": "(options: IsAccessTokenExpiredOptions) => Promise<IsAccessTokenExpiredResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "IsAccessTokenExpiredOptions"
+          }
+        ],
+        "returns": "Promise<IsAccessTokenExpiredResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Check if the access token has expired.",
+        "complexTypes": [
+          "IsAccessTokenExpiredResult",
+          "IsAccessTokenExpiredOptions"
+        ],
+        "slug": "isaccesstokenexpired"
+      },
+      {
+        "name": "isRefreshTokenAvailable",
+        "signature": "(options: IsRefreshTokenAvailableOptions) => Promise<IsRefreshTokenAvailableResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "IsRefreshTokenAvailableOptions"
+          }
+        ],
+        "returns": "Promise<IsRefreshTokenAvailableResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Check if a refresh token is available (non-null and non-empty).",
+        "complexTypes": [
+          "IsRefreshTokenAvailableResult",
+          "IsRefreshTokenAvailableOptions"
+        ],
+        "slug": "isrefreshtokenavailable"
+      },
+      {
+        "name": "handleRedirectCallback",
+        "signature": "() => Promise<HandleRedirectCallbackResult>",
+        "parameters": [],
+        "returns": "Promise<LoginResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Handle the redirect callback after a login or logout redirect on the web.\n\nCall this method on page load when the URL contains authorization response parameters.\n\nOnly available on Web.",
+        "complexTypes": [
+          "LoginResult",
+          "HandleRedirectCallbackResult"
+        ],
+        "slug": "handleredirectcallback"
+      },
+      {
+        "name": "login",
+        "signature": "(options: LoginOptions) => Promise<LoginResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "LoginOptions"
+          }
+        ],
+        "returns": "Promise<LoginResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Start an OAuth 2.0 authorization code flow with PKCE.",
+        "complexTypes": [
+          "LoginResult",
+          "LoginOptions"
+        ],
+        "slug": "login"
+      },
+      {
+        "name": "logout",
+        "signature": "(options: LogoutOptions) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "LogoutOptions"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "End the OAuth session by calling the end-session endpoint.\n\nNote that some providers (e.g. Microsoft Entra ID) may not redirect back to the app\nafter logout and instead show a \"You have signed out\" page. In this case, the user\nhas to close the browser manually which results in a `USER_CANCELED` error even though\nthe logout was successful.",
+        "complexTypes": [
+          "LogoutOptions"
+        ],
+        "slug": "logout"
+      },
+      {
+        "name": "refreshToken",
+        "signature": "(options: RefreshTokenOptions) => Promise<RefreshTokenResult>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "RefreshTokenOptions"
+          }
+        ],
+        "returns": "Promise<LoginResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "0.1.0"
+          }
+        ],
+        "docs": "Refresh the access token using a refresh token.",
+        "complexTypes": [
+          "LoginResult",
+          "RefreshTokenOptions",
+          "RefreshTokenResult"
+        ],
+        "slug": "refreshtoken"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "DecodeIdTokenResult",
+      "slug": "decodeidtokenresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "header",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "{ alg: \"RS256\", typ: \"JWT\" }",
+              "name": "example"
+            }
+          ],
+          "docs": "The decoded JWT header.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, unknown>"
+        },
+        {
+          "name": "payload",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "{ sub: \"1234567890\", name: \"John Doe\", email: \"john.doe@example.tld\" }",
+              "name": "example"
+            }
+          ],
+          "docs": "The decoded JWT payload containing the claims.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, unknown>"
+        }
+      ]
+    },
+    {
+      "name": "DecodeIdTokenOptions",
+      "slug": "decodeidtokenoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "token",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The JWT ID token string to decode.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "GetAccessTokenExpirationDateResult",
+      "slug": "getaccesstokenexpirationdateresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "date",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"2025-12-31T23:59:59.000Z\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The access token expiration date as an ISO 8601 string.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "GetAccessTokenExpirationDateOptions",
+      "slug": "getaccesstokenexpirationdateoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "accessTokenExpirationDate",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The access token expiration date in epoch milliseconds.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "IsAccessTokenAvailableResult",
+      "slug": "isaccesstokenavailableresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isAvailable",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether the access token is non-null and non-empty.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsAccessTokenAvailableOptions",
+      "slug": "isaccesstokenavailableoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "accessToken",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The access token to check.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "IsAccessTokenExpiredResult",
+      "slug": "isaccesstokenexpiredresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isExpired",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether the access token has expired.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsAccessTokenExpiredOptions",
+      "slug": "isaccesstokenexpiredoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "accessTokenExpirationDate",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The access token expiration date in epoch milliseconds.",
+          "complexTypes": [],
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "IsRefreshTokenAvailableResult",
+      "slug": "isrefreshtokenavailableresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "isAvailable",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Whether the refresh token is non-null and non-empty.",
+          "complexTypes": [],
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "IsRefreshTokenAvailableOptions",
+      "slug": "isrefreshtokenavailableoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "refreshToken",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The refresh token to check.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "LoginResult",
+      "slug": "loginresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "accessToken",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The access token.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "accessTokenExpirationDate",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The access token expiration date in epoch milliseconds.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "idToken",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The JWT ID token (OpenID Connect).",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "refreshToken",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The refresh token.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "scope",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The granted scopes as a space-delimited string.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "tokenType",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"Bearer\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The token type.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "LoginOptions",
+      "slug": "loginoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "additionalParameters",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "{ audience: \"https://my-api.example.com\" }",
+              "name": "example"
+            }
+          ],
+          "docs": "Additional parameters to include in the authorization request.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, string>"
+        },
+        {
+          "name": "authorizationEndpoint",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The authorization endpoint URL.\n\nEither `issuerUrl` or both `authorizationEndpoint` and `tokenEndpoint` must be provided.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "clientId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The OAuth client ID.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "issuerUrl",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"https://accounts.google.com\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The OpenID Connect issuer URL for auto-discovery.\n\nThe plugin will fetch the OpenID Connect discovery document from `{issuerUrl}/.well-known/openid-configuration`\nto obtain the authorization and token endpoint URLs.\n\nEither `issuerUrl` or both `authorizationEndpoint` and `tokenEndpoint` must be provided.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "loginHint",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"user@example.com\"",
+              "name": "example"
+            }
+          ],
+          "docs": "A hint to the authorization server about the user's identifier\nto pre-fill the login form.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "prefersEphemeralWebBrowserSession",
+          "tags": [
+            {
+              "text": "0.1.5",
+              "name": "since"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            }
+          ],
+          "docs": "Whether the authentication session should use an ephemeral web browser session.\n\nIf `true`, the session will not share cookies or other browsing data with the user's\nregular browser session. As a side effect, the system consent dialog\n(e.g. \"...wants to use 'example.com' to Sign In\") is not shown.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "prompt",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"consent\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The prompt parameter to control the authorization server UI behavior.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "redirectUrl",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"com.example.app://oauth/callback\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The redirect URI to use after authentication.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "scopes",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "[\"openid\", \"profile\"]",
+              "name": "example"
+            }
+          ],
+          "docs": "The OAuth scopes to request.",
+          "complexTypes": [],
+          "type": "string[] | undefined"
+        },
+        {
+          "name": "tokenEndpoint",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The token endpoint URL.\n\nEither `issuerUrl` or both `authorizationEndpoint` and `tokenEndpoint` must be provided.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "uiLocales",
+          "tags": [
+            {
+              "text": "0.1.4",
+              "name": "since"
+            },
+            {
+              "text": "[\"fr-CA\", \"fr\", \"en\"]",
+              "name": "example"
+            }
+          ],
+          "docs": "The end-user's preferred languages for the authorization server UI,\nas an ordered list of BCP47 language tags.",
+          "complexTypes": [],
+          "type": "string[] | undefined"
+        }
+      ]
+    },
+    {
+      "name": "LogoutOptions",
+      "slug": "logoutoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "additionalParameters",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "{ audience: \"https://my-api.example.com\" }",
+              "name": "example"
+            }
+          ],
+          "docs": "Additional parameters to include in the end-session request.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, string>"
+        },
+        {
+          "name": "endSessionEndpoint",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The end-session endpoint URL.\n\nEither `issuerUrl` or `endSessionEndpoint` must be provided.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "idToken",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The ID token hint for session identification.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "issuerUrl",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"https://accounts.google.com\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The OpenID Connect issuer URL used to fetch the discovery document\nat `{issuerUrl}/.well-known/openid-configuration`.\n\nEither `issuerUrl` or `endSessionEndpoint` must be provided.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "postLogoutRedirectUrl",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The redirect URI to use after logout.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "prefersEphemeralWebBrowserSession",
+          "tags": [
+            {
+              "text": "0.1.5",
+              "name": "since"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            }
+          ],
+          "docs": "Whether the authentication session should use an ephemeral web browser session.\n\nIf `true`, the session will not share cookies or other browsing data with the user's\nregular browser session. As a side effect, the system consent dialog\n(e.g. \"...wants to use 'example.com' to Sign Out\") is not shown.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        }
+      ]
+    },
+    {
+      "name": "RefreshTokenOptions",
+      "slug": "refreshtokenoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "0.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "issuerUrl",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"https://accounts.google.com\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The OpenID Connect issuer URL used to fetch the discovery document\nat `{issuerUrl}/.well-known/openid-configuration`.\n\nEither `issuerUrl` or `tokenEndpoint` must be provided.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "tokenEndpoint",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The token endpoint URL.\n\nEither `issuerUrl` or `tokenEndpoint` must be provided.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        },
+        {
+          "name": "clientId",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The OAuth client ID.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "refreshToken",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The refresh token obtained from login.",
+          "complexTypes": [],
+          "type": "string"
+        },
+        {
+          "name": "additionalParameters",
+          "tags": [
+            {
+              "text": "0.1.0",
+              "name": "since"
+            },
+            {
+              "text": "{ audience: \"https://my-api.example.com\" }",
+              "name": "example"
+            }
+          ],
+          "docs": "Additional parameters to include in the token refresh request.",
+          "complexTypes": [
+            "Record"
+          ],
+          "type": "Record<string, string>"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [
+    {
+      "name": "HandleRedirectCallbackResult",
+      "slug": "handleredirectcallbackresult",
+      "docs": "",
+      "types": [
+        {
+          "text": "LoginResult",
+          "complexTypes": [
+            "LoginResult"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RefreshTokenResult",
+      "slug": "refreshtokenresult",
+      "docs": "",
+      "types": [
+        {
+          "text": "LoginResult",
+          "complexTypes": [
+            "LoginResult"
+          ]
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}

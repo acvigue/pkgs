@@ -1,0 +1,835 @@
+{
+  "api": {
+    "name": "AudioRecorderPlugin",
+    "slug": "audiorecorderplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "cancelRecording",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Cancel the recording.",
+        "complexTypes": [],
+        "slug": "cancelrecording"
+      },
+      {
+        "name": "getRecordingStatus",
+        "signature": "() => Promise<GetRecordingStatusResult>",
+        "parameters": [],
+        "returns": "Promise<GetRecordingStatusResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Check if the device supports audio recording.",
+        "complexTypes": [
+          "GetRecordingStatusResult"
+        ],
+        "slug": "getrecordingstatus"
+      },
+      {
+        "name": "pauseRecording",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Pause the recording.\n\nThis method is only available on Android (SDK 24+), iOS and Web.",
+        "complexTypes": [],
+        "slug": "pauserecording"
+      },
+      {
+        "name": "resumeRecording",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Resume the recording.\n\nThis method is only available on Android (SDK 24+), iOS and Web.",
+        "complexTypes": [],
+        "slug": "resumerecording"
+      },
+      {
+        "name": "startRecording",
+        "signature": "(options?: StartRecordingOptions | undefined) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "StartRecordingOptions | undefined"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Start recording audio in AAC format.",
+        "complexTypes": [
+          "StartRecordingOptions"
+        ],
+        "slug": "startrecording"
+      },
+      {
+        "name": "stopRecording",
+        "signature": "() => Promise<StopRecordingResult>",
+        "parameters": [],
+        "returns": "Promise<StopRecordingResult>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Stop recording audio.",
+        "complexTypes": [
+          "StopRecordingResult"
+        ],
+        "slug": "stoprecording"
+      },
+      {
+        "name": "checkPermissions",
+        "signature": "() => Promise<PermissionStatus>",
+        "parameters": [],
+        "returns": "Promise<PermissionStatus>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Check permissions for audio recording.",
+        "complexTypes": [
+          "PermissionStatus"
+        ],
+        "slug": "checkpermissions"
+      },
+      {
+        "name": "requestPermissions",
+        "signature": "() => Promise<PermissionStatus>",
+        "parameters": [],
+        "returns": "Promise<PermissionStatus>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Request permissions for audio recording.",
+        "complexTypes": [
+          "PermissionStatus"
+        ],
+        "slug": "requestpermissions"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'recordingError', listenerFunc: (event: RecordingErrorEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'recordingError'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: RecordingErrorEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.0.0"
+          }
+        ],
+        "docs": "Called when an error occurs during recording. The recording will be cancelled.\n\nOnly available on iOS.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "RecordingErrorEvent"
+        ],
+        "slug": "addlistenerrecordingerror-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'recordingPaused', listenerFunc: () => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'recordingPaused'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "() => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "7.1.0"
+          }
+        ],
+        "docs": "Called when the recording is paused (e.g. when the recording is interrupted by a phone call).",
+        "complexTypes": [
+          "PluginListenerHandle"
+        ],
+        "slug": "addlistenerrecordingpaused-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'recordingResumed', listenerFunc: () => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'recordingResumed'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "() => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "8.2.0"
+          }
+        ],
+        "docs": "Called when the recording is resumed (e.g. after an audio session interruption ends, when `autoResumeAfterInterruption` is enabled).",
+        "complexTypes": [
+          "PluginListenerHandle"
+        ],
+        "slug": "addlistenerrecordingresumed-"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'recordingStopped', listenerFunc: (event: RecordingStoppedEvent) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'recordingStopped'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(event: RecordingStoppedEvent) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [
+          {
+            "name": "since",
+            "text": "6.0.0"
+          }
+        ],
+        "docs": "Called when the recording is stopped.\n\n**Note**: This will not be called if the recording is cancelled\nor paused or if an error occurs.",
+        "complexTypes": [
+          "PluginListenerHandle",
+          "RecordingStoppedEvent"
+        ],
+        "slug": "addlistenerrecordingstopped-"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "GetRecordingStatusResult",
+      "slug": "getrecordingstatusresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "status",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            },
+            {
+              "text": "RecordingStatus.Inactive",
+              "name": "default"
+            }
+          ],
+          "docs": "The current recording status.",
+          "complexTypes": [
+            "RecordingStatus"
+          ],
+          "type": "RecordingStatus"
+        }
+      ]
+    },
+    {
+      "name": "StartRecordingOptions",
+      "slug": "startrecordingoptions",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.1.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "autoResumeAfterInterruption",
+          "tags": [
+            {
+              "text": "8.2.0",
+              "name": "since"
+            },
+            {
+              "text": "false",
+              "name": "default"
+            }
+          ],
+          "docs": "Whether the recording should automatically resume after an audio session interruption ends (e.g. after a phone call).\n\nThe system only resumes the recording if it indicates that resuming is appropriate.\n\nOnly available on iOS.",
+          "complexTypes": [],
+          "type": "boolean | undefined"
+        },
+        {
+          "name": "audioSessionCategoryOptions",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            },
+            {
+              "text": "['duckOthers']",
+              "name": "default"
+            }
+          ],
+          "docs": "The audio session category options for recording.\n\nOnly available on iOS.",
+          "complexTypes": [
+            "AudioSessionCategoryOption"
+          ],
+          "type": "AudioSessionCategoryOption[] | undefined"
+        },
+        {
+          "name": "audioSessionMode",
+          "tags": [
+            {
+              "text": "7.4.0",
+              "name": "since"
+            },
+            {
+              "text": "AudioSessionMode.Default",
+              "name": "default"
+            }
+          ],
+          "docs": "The audio session mode for recording.\n\nOnly available on iOS.",
+          "complexTypes": [
+            "AudioSessionMode"
+          ],
+          "type": "AudioSessionMode"
+        },
+        {
+          "name": "bitRate",
+          "tags": [
+            {
+              "text": "7.2.0",
+              "name": "since"
+            },
+            {
+              "text": "192000",
+              "name": "default"
+            },
+            {
+              "text": "256000",
+              "name": "example"
+            }
+          ],
+          "docs": "The audio bitrate in bytes per second.\n\nThis option is only available on Android and iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "sampleRate",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            },
+            {
+              "text": "44100",
+              "name": "default"
+            },
+            {
+              "text": "16000",
+              "name": "example"
+            }
+          ],
+          "docs": "The audio sample rate in Hz.\n\nThis option is only available on Android and iOS.",
+          "complexTypes": [],
+          "type": "number | undefined"
+        },
+        {
+          "name": "uri",
+          "tags": [
+            {
+              "text": "8.1.0",
+              "name": "since"
+            },
+            {
+              "text": "\"file:///var/mobile/Containers/Data/Application/F6E874D7-F61C-4C5B-B3E1-7456A3FAF972/Library/recordings/my-recording.aac\"",
+              "name": "example"
+            }
+          ],
+          "docs": "The URI where the recorded audio should be saved.\n\nIf not provided, the recording is saved to a temporary location in the cache directory.\n\n**Tip:** Generate this path using the `getUri(...)` method of the Capacitor Filesystem plugin.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "StopRecordingResult",
+      "slug": "stoprecordingresult",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "blob",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The recorded audio as a Blob.\n\nOnly available on Web.",
+          "complexTypes": [
+            "Blob"
+          ],
+          "type": "Blob"
+        },
+        {
+          "name": "duration",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The duration of the recorded audio in milliseconds.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "uri",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The URI of the recorded audio.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    },
+    {
+      "name": "PermissionStatus",
+      "slug": "permissionstatus",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "recordAudio",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The permission state for audio recording.",
+          "complexTypes": [
+            "PermissionState"
+          ],
+          "type": "PermissionState"
+        }
+      ]
+    },
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    },
+    {
+      "name": "RecordingErrorEvent",
+      "slug": "recordingerrorevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "message",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The error message.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "RecordingStoppedEvent",
+      "slug": "recordingstoppedevent",
+      "docs": "",
+      "tags": [
+        {
+          "text": "7.0.0",
+          "name": "since"
+        }
+      ],
+      "methods": [],
+      "properties": [
+        {
+          "name": "blob",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The recorded audio as a Blob.\n\nOnly available on Web.",
+          "complexTypes": [
+            "Blob"
+          ],
+          "type": "Blob"
+        },
+        {
+          "name": "duration",
+          "tags": [
+            {
+              "text": "7.1.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The duration of the recorded audio in milliseconds.",
+          "complexTypes": [],
+          "type": "number"
+        },
+        {
+          "name": "uri",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The URI of the recorded audio.\n\nOnly available on Android and iOS.",
+          "complexTypes": [],
+          "type": "string | undefined"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "RecordingStatus",
+      "slug": "recordingstatus",
+      "members": [
+        {
+          "name": "Inactive",
+          "value": "'INACTIVE'",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The recording is inactive."
+        },
+        {
+          "name": "Recording",
+          "value": "'RECORDING'",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The recording is active."
+        },
+        {
+          "name": "Paused",
+          "value": "'PAUSED'",
+          "tags": [
+            {
+              "text": "7.0.0",
+              "name": "since"
+            }
+          ],
+          "docs": "The recording is paused."
+        }
+      ]
+    },
+    {
+      "name": "AudioSessionCategoryOption",
+      "slug": "audiosessioncategoryoption",
+      "members": [
+        {
+          "name": "AllowAirPlay",
+          "value": "'ALLOW_AIR_PLAY'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Option to stream audio from this session to AirPlay devices."
+        },
+        {
+          "name": "AllowBluetooth",
+          "value": "'ALLOW_BLUETOOTH'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Option to make Bluetooth hands-free devices appears as available input routes."
+        },
+        {
+          "name": "AllowBluetoothA2DP",
+          "value": "'ALLOW_BLUETOOTH_A2DP'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Option to stream audio from this session to Bluetooth devices that support the Advanced Audio Distribution Profile (A2DP)."
+        },
+        {
+          "name": "DefaultToSpeaker",
+          "value": "'DEFAULT_TO_SPEAKER'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Option to make audio from this session to default to the built-in speaker instead of the receiver."
+        },
+        {
+          "name": "DuckOthers",
+          "value": "'DUCK_OTHERS'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Option to reduce the audio volume of other active sessions when audio from this session is in play."
+        },
+        {
+          "name": "InterruptSpokenAudioAndMixWithOthers",
+          "value": "'INTERRUPT_SPOKEN_AUDIO_AND_MIX_WITH_OTHERS'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Option to pause spoken audio of other sessions when audio from this session is in play."
+        },
+        {
+          "name": "MixWithOthers",
+          "value": "'MIX_WITH_OTHERS'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Option to mix audio with audio from other active sessions in other apps."
+        },
+        {
+          "name": "overrideMutedMicrophoneInterruption",
+          "value": "'OVERRIDE_MUTED_MICROPHONE_INTERRUPTION'",
+          "tags": [
+            {
+              "text": "7.5.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Option that indicates if the system interrupts the audio session when it mutes the built-in microphone."
+        }
+      ]
+    },
+    {
+      "name": "AudioSessionMode",
+      "slug": "audiosessionmode",
+      "members": [
+        {
+          "name": "Default",
+          "value": "'DEFAULT'",
+          "tags": [
+            {
+              "text": "7.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Default mode that doesn't enable additional audio session features."
+        },
+        {
+          "name": "GameChat",
+          "value": "'GAME_CHAT'",
+          "tags": [
+            {
+              "text": "7.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for chat communication over VoIP or internet, optimized for low latency."
+        },
+        {
+          "name": "Measurement",
+          "value": "'MEASUREMENT'",
+          "tags": [
+            {
+              "text": "7.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for high-quality measurement recordings with maximum dynamic range."
+        },
+        {
+          "name": "SpokenAudio",
+          "value": "'SPOKEN_AUDIO'",
+          "tags": [
+            {
+              "text": "7.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for speech recording and transcription with optimized voice processing."
+        },
+        {
+          "name": "VideoChat",
+          "value": "'VIDEO_CHAT'",
+          "tags": [
+            {
+              "text": "7.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for two-way video chat communications."
+        },
+        {
+          "name": "VideoRecording",
+          "value": "'VIDEO_RECORDING'",
+          "tags": [
+            {
+              "text": "7.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for recording video content with high-quality audio."
+        },
+        {
+          "name": "VoiceChat",
+          "value": "'VOICE_CHAT'",
+          "tags": [
+            {
+              "text": "7.4.0",
+              "name": "since"
+            }
+          ],
+          "docs": "Mode for voice chat communications."
+        }
+      ]
+    }
+  ],
+  "typeAliases": [
+    {
+      "name": "PermissionState",
+      "slug": "permissionstate",
+      "docs": "",
+      "types": [
+        {
+          "text": "'prompt'",
+          "complexTypes": []
+        },
+        {
+          "text": "'prompt-with-rationale'",
+          "complexTypes": []
+        },
+        {
+          "text": "'granted'",
+          "complexTypes": []
+        },
+        {
+          "text": "'denied'",
+          "complexTypes": []
+        }
+      ]
+    }
+  ],
+  "pluginConfigs": []
+}

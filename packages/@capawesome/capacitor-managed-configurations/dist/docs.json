@@ -1,0 +1,107 @@
+{
+  "api": {
+    "name": "ManagedConfigurationsPlugin",
+    "slug": "managedconfigurationsplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "getString",
+        "signature": "(options: GetOptions) => Promise<GetResult<string>>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GetOptions"
+          }
+        ],
+        "returns": "Promise<GetResult<string>>",
+        "tags": [],
+        "docs": "Fetches the value associated with the given key, or `null` if no mapping exists for the given key.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GetResult",
+          "GetOptions"
+        ],
+        "slug": "getstring"
+      },
+      {
+        "name": "getNumber",
+        "signature": "(options: GetOptions) => Promise<GetResult<number>>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GetOptions"
+          }
+        ],
+        "returns": "Promise<GetResult<number>>",
+        "tags": [],
+        "docs": "Fetches the value associated with the given key, or `null` if no mapping exists for the given key.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GetResult",
+          "GetOptions"
+        ],
+        "slug": "getnumber"
+      },
+      {
+        "name": "getBoolean",
+        "signature": "(options: GetOptions) => Promise<GetResult<boolean>>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "GetOptions"
+          }
+        ],
+        "returns": "Promise<GetResult<boolean>>",
+        "tags": [],
+        "docs": "Fetches the value associated with the given key, or `null` if no mapping exists for the given key.\n\nOnly available on Android and iOS.",
+        "complexTypes": [
+          "GetResult",
+          "GetOptions"
+        ],
+        "slug": "getboolean"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "GetResult",
+      "slug": "getresult",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "value",
+          "tags": [],
+          "docs": "The value of the configuration entry, or `null` if no mapping exists for the given key.",
+          "complexTypes": [
+            "T"
+          ],
+          "type": "T | null"
+        }
+      ]
+    },
+    {
+      "name": "GetOptions",
+      "slug": "getoptions",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "key",
+          "tags": [],
+          "docs": "Unique key for the configuration entry.",
+          "complexTypes": [],
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}

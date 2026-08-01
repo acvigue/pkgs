@@ -37,6 +37,14 @@ public class OauthPlugin extends Plugin {
     private final Oauth implementation = new Oauth(this);
 
     @PluginMethod
+    public void authorize(PluginCall call) {
+        // Authorization-only flow (raw callback URL, no token exchange). Not yet
+        // implemented on Android; use login() or implement via
+        // AuthorizationService.getAuthorizationRequestIntent when needed.
+        rejectCallAsUnimplemented(call);
+    }
+
+    @PluginMethod
     public void decodeIdToken(PluginCall call) {
         try {
             DecodeIdTokenOptions options = new DecodeIdTokenOptions(call);

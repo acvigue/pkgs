@@ -1,6 +1,7 @@
 import { WebPlugin } from '@capacitor/core';
-import type { DecodeIdTokenOptions, DecodeIdTokenResult, GetAccessTokenExpirationDateOptions, GetAccessTokenExpirationDateResult, HandleRedirectCallbackResult, IsAccessTokenAvailableOptions, IsAccessTokenAvailableResult, IsAccessTokenExpiredOptions, IsAccessTokenExpiredResult, IsRefreshTokenAvailableOptions, IsRefreshTokenAvailableResult, LoginOptions, LoginResult, LogoutOptions, OauthPlugin, RefreshTokenOptions, RefreshTokenResult } from './definitions';
+import type { AuthorizeOptions, AuthorizeResult, DecodeIdTokenOptions, DecodeIdTokenResult, GetAccessTokenExpirationDateOptions, GetAccessTokenExpirationDateResult, HandleRedirectCallbackResult, IsAccessTokenAvailableOptions, IsAccessTokenAvailableResult, IsAccessTokenExpiredOptions, IsAccessTokenExpiredResult, IsRefreshTokenAvailableOptions, IsRefreshTokenAvailableResult, LoginOptions, LoginResult, LogoutOptions, OauthPlugin, RefreshTokenOptions, RefreshTokenResult } from './definitions';
 export declare class OauthWeb extends WebPlugin implements OauthPlugin {
+    authorize(options: AuthorizeOptions): Promise<AuthorizeResult>;
     decodeIdToken(options: DecodeIdTokenOptions): Promise<DecodeIdTokenResult>;
     getAccessTokenExpirationDate(options: GetAccessTokenExpirationDateOptions): Promise<GetAccessTokenExpirationDateResult>;
     handleRedirectCallback(): Promise<HandleRedirectCallbackResult>;

@@ -35,6 +35,40 @@ const SESSION_STORAGE_KEY_CODE_VERIFIER = '__capawesome_oauth_code_verifier';
 const SESSION_STORAGE_KEY_LOGIN_OPTIONS = '__capawesome_oauth_login_options';
 const SESSION_STORAGE_KEY_STATE = '__capawesome_oauth_state';
 class OauthWeb extends core.WebPlugin {
+
+    async authorize(options) {
+        const redirectUrl = new URL(options.redirectUrl);
+        // Must be opened synchronously so the browser attributes the popup to the
+        // user gesture that triggered the plugin call.
+        const popup = window.open('', 'oauth_authorize', 'width=500,height=700');
+        if (!popup) {
+            throw new core.CapacitorException('Failed to open the authorization popup. Please allow popups for this site.', undefined);
+        }
+        popup.location.href = options.url;
+        return new Promise((resolve, reject) => {
+            const timer = window.setInterval(() => {
+                if (popup.closed) {
+                    window.clearInterval(timer);
+                    reject(new core.CapacitorException('The user canceled the authorization flow.', undefined, { code: exports.ErrorCode.UserCanceled }));
+                    return;
+                }
+                let href;
+                try {
+                    // Throws while the popup is on the (cross-origin) authorization server.
+                    href = popup.location.href;
+                }
+                catch (_a) {
+                    return;
+                }
+                if (!href || href === 'about:blank' || popup.location.pathname !== redirectUrl.pathname) {
+                    return;
+                }
+                window.clearInterval(timer);
+                popup.close();
+                resolve({ callbackUrl: href });
+            }, 200);
+        });
+    }
     async decodeIdToken(options) {
         const { token } = options;
         const parts = token.split('.');

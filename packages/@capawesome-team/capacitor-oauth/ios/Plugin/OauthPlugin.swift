@@ -6,6 +6,7 @@ public class OauthPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "OauthPlugin"
     public let jsName = "Oauth"
     public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "authorize", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "decodeIdToken", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getAccessTokenExpirationDate", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "handleRedirectCallback", returnType: CAPPluginReturnPromise),
@@ -36,6 +37,21 @@ public class OauthPlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         let _ = implementation?.resumeExternalUserAgentFlow(with: url)
+    }
+
+    @objc func authorize(_ call: CAPPluginCall) {
+        do {
+            let options = try AuthorizeOptions(call)
+            implementation?.authorize(options) { result, error in
+                if let error = error {
+                    self.rejectCall(call, error)
+                    return
+                }
+                self.resolveCall(call, result)
+            }
+        } catch {
+            rejectCall(call, error)
+        }
     }
 
     @objc func decodeIdToken(_ call: CAPPluginCall) {

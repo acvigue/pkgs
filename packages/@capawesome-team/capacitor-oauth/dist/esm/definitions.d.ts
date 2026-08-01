@@ -3,6 +3,24 @@
  */
 export interface OauthPlugin {
     /**
+     * Start a bare OAuth 2.0 authorization request and return the raw callback URL
+     * without performing a token exchange.
+     *
+     * The caller builds the complete authorization URL (including `state`, PKCE
+     * challenge and any extra parameters) and parses the callback URL itself.
+     * Use this when the authorization code is exchanged elsewhere (e.g. by a
+     * backend that holds the client secret).
+     *
+     * On iOS, HTTPS redirect URLs require iOS 17.4+ and the redirect host must be
+     * a `webcredentials` associated domain of the app. On Web, the authorization
+     * page opens in a popup and the redirect URL must be same-origin with the app.
+     *
+     * Only available on iOS and Web.
+     *
+     * @since 0.2.0
+     */
+    authorize(options: AuthorizeOptions): Promise<AuthorizeResult>;
+    /**
      * Decode a JWT ID token without verification.
      *
      * @since 0.1.0
@@ -65,6 +83,49 @@ export interface OauthPlugin {
      * @since 0.1.0
      */
     refreshToken(options: RefreshTokenOptions): Promise<RefreshTokenResult>;
+}
+/**
+ * @since 0.2.0
+ */
+export interface AuthorizeOptions {
+    /**
+     * The complete authorization URL to open, built by the caller.
+     *
+     * @since 0.2.0
+     * @example "https://provider.example.com/oauth/authorize?client_id=...&redirect_uri=...&response_type=code&state=..."
+     */
+    url: string;
+    /**
+     * The redirect URI registered with the provider. Used to detect the callback
+     * navigation. On iOS this may be an HTTPS URL (iOS 17.4+, `webcredentials`
+     * associated domain required) or a custom-scheme URL. On Web it must be a
+     * same-origin HTTPS URL.
+     *
+     * @since 0.2.0
+     * @example "https://app.example.com/oauth/callback"
+     */
+    redirectUrl: string;
+    /**
+     * Whether the authentication session should use an ephemeral web browser session.
+     *
+     * Only available on iOS.
+     *
+     * @since 0.2.0
+     * @default false
+     */
+    prefersEphemeralWebBrowserSession?: boolean;
+}
+/**
+ * @since 0.2.0
+ */
+export interface AuthorizeResult {
+    /**
+     * The full callback URL, including all query parameters returned by the
+     * authorization server (e.g. `code`, `state`, `error`).
+     *
+     * @since 0.2.0
+     */
+    callbackUrl: string;
 }
 /**
  * @since 0.1.0

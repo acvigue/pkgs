@@ -13,10 +13,28 @@ import Foundation
     }
 
     @objc public func resumeExternalUserAgentFlow(with url: URL) -> Bool {
-        guard let currentAuthorizationFlow else {
+        guard let flow = currentAuthorizationFlow else {
             return false
         }
-        return currentAuthorizationFlow.resumeExternalUserAgentFlow(with: url)
+        // Clear before resuming, not in the login/logout callback below: AppAuth
+        // finishes the session as soon as it accepts the URL, but the callback
+        // does not run until the token exchange round-trip completes. A second
+        // redirect arriving in that window would otherwise re-enter a session
+        // that is already done.
+        currentAuthorizationFlow = nil
+        if flow.resumeExternalUserAgentFlow(with: url) {
+            return true
+        }
+        // The URL was not this flow's redirect, so nothing was consumed and the
+        // flow is still live.
+        //
+        // This call needs AppAuth 2.1.0 or later — see Package.swift. Up to and
+        // including 2.0.0 it reported "no pending authorization flow" by raising
+        // OIDOAuthExceptionInvalidAuthorizationFlow, an NSException that Swift
+        // cannot catch and that terminates the app; 2.1.0 forwards to
+        // resumeExternalUserAgentFlowWithURL:error: and returns false instead.
+        currentAuthorizationFlow = flow
+        return false
     }
 
     /// Presents a bare authorization request in an `ASWebAuthenticationSession` and
@@ -135,17 +153,16 @@ import Foundation
                 completion(result, nil)
             }
 
-            if #available(iOS 17.4, *), redirectUrl.scheme?.lowercased() == "https", let host = redirectUrl.host {
-                let userAgent = HttpsExternalUserAgent(
-                    presentingViewController: viewController,
-                    prefersEphemeralSession: options.prefersEphemeralWebBrowserSession,
-                    callbackHost: host,
-                    callbackPath: redirectUrl.path
-                )
-                self.currentAuthorizationFlow = OIDAuthState.authState(byPresenting: requestBuilder, externalUserAgent: userAgent, callback: authStateCallback)
-            } else {
-                self.currentAuthorizationFlow = OIDAuthState.authState(byPresenting: requestBuilder, presenting: viewController, prefersEphemeralSession: options.prefersEphemeralWebBrowserSession, callback: authStateCallback)
+            guard let callback = self.webAuthenticationCallback(for: redirectUrl) else {
+                completion(nil, CustomError.invalidUrl)
+                return
             }
+            let userAgent = WebAuthenticationUserAgent(
+                presentingViewController: viewController,
+                prefersEphemeralSession: options.prefersEphemeralWebBrowserSession,
+                callback: callback
+            )
+            self.currentAuthorizationFlow = OIDAuthState.authState(byPresenting: requestBuilder, externalUserAgent: userAgent, callback: authStateCallback)
         }
     }
 
@@ -183,22 +200,25 @@ import Foundation
                 return
             }
 
-            let externalUserAgent: OIDExternalUserAgent
-            if #available(iOS 17.4, *), options.postLogoutRedirectUrl != nil,
-               postLogoutRedirectUrl.scheme?.lowercased() == "https", let host = postLogoutRedirectUrl.host {
-                externalUserAgent = HttpsExternalUserAgent(
-                    presentingViewController: viewController,
-                    prefersEphemeralSession: options.prefersEphemeralWebBrowserSession,
-                    callbackHost: host,
-                    callbackPath: postLogoutRedirectUrl.path
-                )
-            } else {
-                guard let userAgent = OIDExternalUserAgentIOS(presenting: viewController, prefersEphemeralSession: options.prefersEphemeralWebBrowserSession) else {
-                    completion(CustomError.userCanceled)
+            // Without a caller-supplied post-logout redirect URL there is nothing
+            // to match on, so the placeholder's scheme is carried through and the
+            // session ends the way it always has: the user dismisses it and the
+            // call reports userCanceled, after the IdP session is already gone.
+            let callback: WebAuthenticationUserAgent.Callback
+            if options.postLogoutRedirectUrl != nil {
+                guard let resolved = self.webAuthenticationCallback(for: postLogoutRedirectUrl) else {
+                    completion(CustomError.invalidUrl)
                     return
                 }
-                externalUserAgent = userAgent
+                callback = resolved
+            } else {
+                callback = .scheme(postLogoutRedirectUrl.scheme ?? "https")
             }
+            let externalUserAgent = WebAuthenticationUserAgent(
+                presentingViewController: viewController,
+                prefersEphemeralSession: options.prefersEphemeralWebBrowserSession,
+                callback: callback
+            )
             self.currentAuthorizationFlow = OIDAuthorizationService.present(endSessionRequest, externalUserAgent: externalUserAgent) { _, error in
                 self.currentAuthorizationFlow = nil
 
@@ -331,7 +351,22 @@ import Foundation
     }
 
     private func presentationWindow() -> ASPresentationAnchor {
-        return plugin?.bridge?.viewController?.view.window ?? ASPresentationAnchor()
+        return PresentationAnchor.resolve(for: plugin?.bridge?.viewController)
+    }
+
+    /// HTTPS redirect URLs need the iOS 17.4+ callback API; anything else is
+    /// matched on its custom scheme.
+    private func webAuthenticationCallback(for redirectUrl: URL) -> WebAuthenticationUserAgent.Callback? {
+        guard let scheme = redirectUrl.scheme else {
+            return nil
+        }
+        if scheme.lowercased() == "https" {
+            guard #available(iOS 17.4, *), let host = redirectUrl.host else {
+                return nil
+            }
+            return .https(host: host, path: redirectUrl.path)
+        }
+        return .scheme(scheme)
     }
 
     private func fetchServiceConfiguration(

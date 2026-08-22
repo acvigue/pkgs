@@ -115,6 +115,30 @@ If you are using Proguard, you need to add the following rules to your `proguard
 -keep class io.capawesome.capacitorjs.plugins.** { *; }
 ```
 
+### iOS
+
+#### Redirect URL
+
+Register the scheme of your redirect URL under `CFBundleURLTypes` in your app's
+`Info.plist`. HTTPS redirect URLs are supported on iOS 17.4 and later, and require
+the callback host to be a [`webcredentials` associated domain](https://developer.apple.com/documentation/xcode/supporting-associated-domains)
+of your app.
+
+#### AppAuth
+
+This plugin requires `AppAuth` 2.1.0 or later. Earlier versions raise an
+uncatchable `NSException` when a redirect reaches an authorization session that
+has already completed, which terminates the app. If your project pins `AppAuth`
+in `Package.resolved` or `Podfile.lock`, resolve it again after upgrading.
+
+#### Authentication session
+
+`login()` and `logout()` always present in an `ASWebAuthenticationSession` and
+reject if it cannot be presented — for example when the app is not in the
+foreground, or under Guided Access. They never fall back to opening the system
+browser, which would take the user out of the app and deliver the redirect
+through `application(_:open:options:)` instead of the session.
+
 ## Usage
 
 ```typescript

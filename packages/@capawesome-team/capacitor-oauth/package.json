@@ -1,6 +1,6 @@
 {
   "name": "@capawesome-team/capacitor-oauth",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Capacitor plugin for communicating with OAuth 2.0 and OpenID Connect providers.",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",

@@ -11,7 +11,9 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", from: "8.0.0"),
-        .package(url: "https://github.com/openid/AppAuth-iOS.git", .upToNextMajor(from: "2.0.0"))
+        // 2.1.0 or later: earlier versions raise OIDOAuthExceptionInvalidAuthorizationFlow
+        // (an uncatchable NSException) when a redirect reaches a finished session.
+        .package(url: "https://github.com/openid/AppAuth-iOS.git", .upToNextMajor(from: "2.1.0"))
     ],
     targets: [
         .target(
